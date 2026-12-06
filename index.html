@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07121c">
+  <meta name="description" content="Penalty Heroes: build a football hero, play striker, goalie or alternate roles, choose a stadium and question mode, earn coins and power-ups, win the cup, take on daily, trick-shot, duel and rival challenges, and flick to aim in a best-of-five shootout.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Penalty Heroes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>Penalty Heroes — Football School Shootout</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="shell" class="shell">
+    <canvas id="scene" class="scene" aria-label="Penalty shootout stadium"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="role-callout" class="role-callout is-hidden" aria-hidden="true">STRIKE!</div>
+    <div id="commentary" class="commentary is-hidden"><span class="commentary-tag">LIVE</span><span id="commentary-text"></span></div>
+    <div id="celebration-pop" class="celebration-pop is-hidden"></div>
+
+    <header id="hud" class="hud is-hidden" aria-label="Shootout status">
+      <div class="hud-inner">
+        <div class="hud-left">
+          <div class="hud-brand" aria-hidden="true">
+            <span class="hud-brand-ball"></span>
+            <span>PENALTY<br>HEROES</span>
+          </div>
+          <div class="hud-hero">
+            <span id="hud-role" class="role-tag">STRIKER</span>
+            <strong id="hud-name">Ronaldo</strong>
+            <span id="hud-meta">Portugal · #7</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-pips" class="pips" aria-label="Round results"></div>
+          <span id="hud-streak" class="hud-streak is-hidden"></span>
+          <div class="hud-score"><span id="hud-correct">0</span><span class="hud-score-max">/5</span><span class="hud-score-label">correct</span></div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-timer" class="timer-ring" aria-label="Time remaining">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="timer-ring-track" cx="22" cy="22" r="18"></circle>
+              <circle id="timer-ring-fill" class="timer-ring-fill" cx="22" cy="22" r="18"></circle>
+            </svg>
+            <span id="timer-value">10</span>
+          </div>
+          <button id="btn-home" class="icon-btn home-btn" type="button" aria-label="Return to the home screen and refresh the game">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 11.4 12 4l8.5 7.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5.5 10.2v9.3h13v-9.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 19.5v-5h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="btn-sound" class="icon-btn" type="button" aria-label="Mute sound">
+            <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor"/>
+              <path d="M16 8.6c1.2 1 1.8 2.1 1.8 3.4S17.2 14.4 16 15.4M18.8 5.8c1.8 1.7 2.7 3.8 2.7 6.2s-.9 4.5-2.7 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor"/>
+              <path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6.5" y="5" width="4" height="14" rx="1.6" fill="currentColor"/>
+              <rect x="13.5" y="5" width="4" height="14" rx="1.6" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="status" aria-live="polite">
+      <span id="banner-kicker" class="banner-kicker"></span>
+      <span id="banner-title" class="banner-title"></span>
+      <span id="banner-sub" class="banner-sub"></span>
+    </div>
+
+    <section id="question" class="question is-hidden" aria-labelledby="question-prompt">
+      <div class="question-top">
+        <span id="question-type" class="question-type">SPELLING</span>
+        <span id="question-round" class="question-round">Round 1 of 5</span>
+      </div>
+      <p id="question-prompt" class="question-prompt"></p>
+      <div id="question-choices" class="choices" role="group" aria-labelledby="question-prompt"></div>
+      <div class="question-timer">
+        <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+        <span id="question-clock" class="question-clock">10.0s</span>
+      </div>
+    </section>
+
+    <section id="aim" class="aim is-hidden" aria-label="Aim">
+      <div id="aim-grid" class="aim-grid" role="group" aria-label="Aim zones"></div>
+      <div id="aim-trail" class="aim-trail" aria-hidden="true"></div>
+      <div class="aim-panel">
+        <div class="aim-panel-top">
+          <span id="aim-kicker" class="aim-kicker">CORRECT!</span>
+          <span id="aim-clock" class="aim-clock">5.0s</span>
+        </div>
+        <p id="aim-title" class="aim-title">Swipe or tap where to shoot</p>
+        <p id="aim-sub" class="aim-sub">Left, centre or right · high or low.</p>
+        <p id="aim-scout" class="aim-scout is-hidden"></p>
+        <div id="aim-powers" class="aim-powers is-hidden" role="group" aria-label="Power-ups"></div>
+        <div class="aim-timer"><div id="aim-fill" class="aim-fill"></div></div>
+      </div>
+    </section>
+
+    <section id="overlay" class="overlay is-hidden"></section>
+    <button id="overlay-home" class="icon-btn overlay-home is-hidden" type="button" aria-label="Return to the home screen and refresh the game">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.5 11.4 12 4l8.5 7.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.5 10.2v9.3h13v-9.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 19.5v-5h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="live" class="sr-only" aria-live="assertive"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="questions.js"></script>
+  <script src="audio.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

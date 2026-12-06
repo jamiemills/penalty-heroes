@@ -1,0 +1,13 @@
+{
+  "name": "penalty-heroes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Penalty Heroes: a football shootout with maths and spelling questions",
+  "scripts": {
+    "start": "node server/server.js --port 4319",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
