@@ -240,8 +240,8 @@
       ctx.lineCap = 'round';
       for (let i = 0; i < 110; i += 1) {
         const speed = 0.6 + (i % 7) * 0.08;
-        const x = (((i * 97.31 + time * 46 * speed) % (w + 60)) + w + 60) % (w + 60) - 30;
-        const y = (((i * 53.17 + time * 310 * speed) % (h + 80)) + h + 80) % (h + 80) - 40;
+        const x = ((((i * 97.31 + time * 46 * speed) % (w + 60)) + w + 60) % (w + 60)) - 30;
+        const y = ((((i * 53.17 + time * 310 * speed) % (h + 80)) + h + 80) % (h + 80)) - 40;
         const length = 8 + (i % 5) * 4;
         ctx.globalAlpha = 0.16 + (i % 4) * 0.05;
         ctx.beginPath();
@@ -346,7 +346,6 @@
 
   function drawGoal(ctx, goal, options) {
     const opts = options || {};
-    const time = opts.time || 0;
     const ripple = opts.ripple || null;
     const postW = Math.max(4, goal.w * 0.018);
     const netDepth = Math.max(8, goal.w * 0.035);
@@ -378,7 +377,8 @@
       const dx = px - ripple.x;
       const dy = py - ripple.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      const wave = Math.sin(distance * 0.16 - ripple.t * 16) * Math.exp(-distance / (goal.w * 0.24)) * Math.exp(-ripple.t * 2.1);
+      const wave =
+        Math.sin(distance * 0.16 - ripple.t * 16) * Math.exp(-distance / (goal.w * 0.24)) * Math.exp(-ripple.t * 2.1);
       return {
         x: px + (distance > 0 ? dx / distance : 0) * wave * goal.w * 0.045 * ripple.strength,
         y: py + (distance > 0 ? dy / distance : 0) * wave * goal.w * 0.035 * ripple.strength
@@ -693,8 +693,32 @@
       rightArm = { angle: -0.35, length: 27 };
     }
 
-    drawArm(ctx, -14, shoulderY + 3, leftArm.angle, leftArm.length, kit, skin, skinShade, goalie, char.gloves || '#f4f6f8', view);
-    drawArm(ctx, 14, shoulderY + 3, rightArm.angle, rightArm.length, kit, skin, skinShade, goalie, char.gloves || '#f4f6f8', view);
+    drawArm(
+      ctx,
+      -14,
+      shoulderY + 3,
+      leftArm.angle,
+      leftArm.length,
+      kit,
+      skin,
+      skinShade,
+      goalie,
+      char.gloves || '#f4f6f8',
+      view
+    );
+    drawArm(
+      ctx,
+      14,
+      shoulderY + 3,
+      rightArm.angle,
+      rightArm.length,
+      kit,
+      skin,
+      skinShade,
+      goalie,
+      char.gloves || '#f4f6f8',
+      view
+    );
 
     ctx.fillStyle = skin;
     roundRect(ctx, -5, shoulderY - 1, 10, 9, 3);
@@ -1027,7 +1051,15 @@
     ctx.arc(size * 0.24, size * 0.18, size * 0.42, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
-    drawPlayer(ctx, character, size / 2, size * 0.98, size / 128, { kind: 'idle', phase: 0 }, { time: 0, view: 'front', goalie: character.role === 'goalie' });
+    drawPlayer(
+      ctx,
+      character,
+      size / 2,
+      size * 0.98,
+      size / 128,
+      { kind: 'idle', phase: 0 },
+      { time: 0, view: 'front', goalie: character.role === 'goalie' }
+    );
     ctx.restore();
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
     ctx.lineWidth = 2;

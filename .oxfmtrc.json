@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "singleQuote": true,
+  "semi": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "trailingComma": "none",
+  "ignorePatterns": [
+    "node_modules/",
+    "assets/",
+    "test-results/",
+    "playwright-report/",
+    "blob-report/",
+    "coverage/",
+    ".agents/",
+    ".github/",
+    "*.md",
+    "*.css",
+    "*.html",
+    "*.svg",
+    "*.webmanifest",
+    "package-lock.json",
+    "*.db",
+    "*.log"
+  ]
+}

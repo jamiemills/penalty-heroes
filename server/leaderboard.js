@@ -31,7 +31,11 @@ function createStore(dbPath) {
       ON scores(created_at DESC, score DESC, spelling DESC, duration_ms ASC);
   `);
   const columns = db.prepare('PRAGMA table_info(scores)').all();
-  if (!columns.some(function (column) { return column.name === 'mode'; })) {
+  if (
+    !columns.some(function (column) {
+      return column.name === 'mode';
+    })
+  ) {
     db.exec("ALTER TABLE scores ADD COLUMN mode TEXT NOT NULL DEFAULT 'both'");
   }
 
@@ -153,7 +157,11 @@ function createStore(dbPath) {
 }
 
 function hashIp(ip) {
-  return crypto.createHash('sha256').update('penalty-heroes:' + (ip || '')).digest('hex').slice(0, 24);
+  return crypto
+    .createHash('sha256')
+    .update('penalty-heroes:' + (ip || ''))
+    .digest('hex')
+    .slice(0, 24);
 }
 
 module.exports = {

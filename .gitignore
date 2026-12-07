@@ -4,3 +4,8 @@ node_modules/
 *.db-wal
 *.db-shm
 .DS_Store
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.cache/

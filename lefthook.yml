@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: '*.{js,cjs,mjs,json,jsonc}'
+      run: npx oxfmt --write {staged_files}
+      stage_fixed: true
+    oxlint:
+      glob: '*.{js,cjs,mjs}'
+      run: npx oxlint {staged_files}
+    biome:
+      glob: '*.{js,cjs,mjs,json,jsonc,css}'
+      run: npx biome lint {staged_files}
+    static:
+      run: npm run test:static
+pre-push:
+  commands:
+    affected:
+      run: npm run test:affected -- --base origin/main

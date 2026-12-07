@@ -67,15 +67,64 @@
   const ROUNDS = Data.ROUNDS;
   const GEAR_BY_ID = {};
   const VENUE_BY_ID = {};
-  GEAR.forEach(function (item) { GEAR_BY_ID[item.id] = item; });
-  VENUES.forEach(function (item) { VENUE_BY_ID[item.id] = item; });
+  GEAR.forEach(function (item) {
+    GEAR_BY_ID[item.id] = item;
+  });
+  VENUES.forEach(function (item) {
+    VENUE_BY_ID[item.id] = item;
+  });
   const AIM_ZONES = [
-    { id: 'left-high', x: 0.18, y: 0.28, side: 'left', height: 'high', label: 'LEFT HIGH', goalieLabel: 'LEFT UP', arrow: '↖' },
-    { id: 'center-high', x: 0.5, y: 0.28, side: 'center', height: 'high', label: 'HIGH', goalieLabel: 'UP', arrow: '↑' },
-    { id: 'right-high', x: 0.82, y: 0.28, side: 'right', height: 'high', label: 'RIGHT HIGH', goalieLabel: 'RIGHT UP', arrow: '↗' },
-    { id: 'left-low', x: 0.18, y: 0.72, side: 'left', height: 'low', label: 'LEFT LOW', goalieLabel: 'LEFT', arrow: '←' },
+    {
+      id: 'left-high',
+      x: 0.18,
+      y: 0.28,
+      side: 'left',
+      height: 'high',
+      label: 'LEFT HIGH',
+      goalieLabel: 'LEFT UP',
+      arrow: '↖'
+    },
+    {
+      id: 'center-high',
+      x: 0.5,
+      y: 0.28,
+      side: 'center',
+      height: 'high',
+      label: 'HIGH',
+      goalieLabel: 'UP',
+      arrow: '↑'
+    },
+    {
+      id: 'right-high',
+      x: 0.82,
+      y: 0.28,
+      side: 'right',
+      height: 'high',
+      label: 'RIGHT HIGH',
+      goalieLabel: 'RIGHT UP',
+      arrow: '↗'
+    },
+    {
+      id: 'left-low',
+      x: 0.18,
+      y: 0.72,
+      side: 'left',
+      height: 'low',
+      label: 'LEFT LOW',
+      goalieLabel: 'LEFT',
+      arrow: '←'
+    },
     { id: 'center-low', x: 0.5, y: 0.72, side: 'center', height: 'low', label: 'LOW', goalieLabel: 'STAY', arrow: '•' },
-    { id: 'right-low', x: 0.82, y: 0.72, side: 'right', height: 'low', label: 'RIGHT LOW', goalieLabel: 'RIGHT', arrow: '→' }
+    {
+      id: 'right-low',
+      x: 0.82,
+      y: 0.72,
+      side: 'right',
+      height: 'low',
+      label: 'RIGHT LOW',
+      goalieLabel: 'RIGHT',
+      arrow: '→'
+    }
   ];
   if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
     CanvasRenderingContext2D.prototype.roundRect = function (x, y, width, height, radius) {
@@ -167,7 +216,7 @@
     let state = seed >>> 0;
     return function () {
       state |= 0;
-      state = (state + 0x6D2B79F5) | 0;
+      state = (state + 0x6d2b79f5) | 0;
       let t = Math.imul(state ^ (state >>> 15), 1 | state);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -193,7 +242,7 @@
     const day = utc.getUTCDay() || 7;
     utc.setUTCDate(utc.getUTCDate() + 4 - day);
     const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
-    return Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+    return Math.ceil(((utc - yearStart) / 86400000 + 1) / 7);
   }
 
   function currentWeekKey() {
@@ -266,12 +315,31 @@
       return null;
     }
     const def = defaultCreatorDraft();
-    const name = String(raw.name || def.name).trim().slice(0, 18) || def.name;
+    const name =
+      String(raw.name || def.name)
+        .trim()
+        .slice(0, 18) || def.name;
     const numberValue = Number.isInteger(raw.number) ? raw.number : Number.parseInt(raw.number, 10);
-    const skin = CUSTOM_OPTIONS.skins.some(function (item) { return item.value === raw.skin; }) ? raw.skin : def.skin;
-    const hairColour = CUSTOM_OPTIONS.hairColours.some(function (item) { return item.value === raw.hairColour; }) ? raw.hairColour : def.hairColour;
-    const hairStyle = CUSTOM_OPTIONS.hairStyles.some(function (item) { return item.value === raw.hairStyle; }) ? raw.hairStyle : def.hairStyle;
-    const kitId = CUSTOM_OPTIONS.kits.some(function (item) { return item.value === raw.kitId; }) ? raw.kitId : def.kitId;
+    const skin = CUSTOM_OPTIONS.skins.some(function (item) {
+      return item.value === raw.skin;
+    })
+      ? raw.skin
+      : def.skin;
+    const hairColour = CUSTOM_OPTIONS.hairColours.some(function (item) {
+      return item.value === raw.hairColour;
+    })
+      ? raw.hairColour
+      : def.hairColour;
+    const hairStyle = CUSTOM_OPTIONS.hairStyles.some(function (item) {
+      return item.value === raw.hairStyle;
+    })
+      ? raw.hairStyle
+      : def.hairStyle;
+    const kitId = CUSTOM_OPTIONS.kits.some(function (item) {
+      return item.value === raw.kitId;
+    })
+      ? raw.kitId
+      : def.kitId;
     return {
       name: name,
       number: Number.isFinite(numberValue) ? Math.max(1, Math.min(99, Math.round(numberValue))) : def.number,
@@ -297,9 +365,11 @@
     if (!stored || typeof stored !== 'object') {
       return base;
     }
-    const owned = Array.isArray(stored.gearOwned) ? stored.gearOwned.filter(function (id) {
-      return Boolean(GEAR_BY_ID[id]);
-    }) : [];
+    const owned = Array.isArray(stored.gearOwned)
+      ? stored.gearOwned.filter(function (id) {
+          return Boolean(GEAR_BY_ID[id]);
+        })
+      : [];
     if (owned.indexOf('classic') < 0) {
       owned.unshift('classic');
     }
@@ -314,9 +384,16 @@
         stats[key] = Math.max(0, Math.floor(Number(stored.stats[key]) || 0));
       });
     }
-    const achievements = Array.isArray(stored.achievements) ? stored.achievements.filter(function (id) {
-      return typeof id === 'string' && ACHIEVEMENTS.some(function (def) { return def.id === id; });
-    }) : [];
+    const achievements = Array.isArray(stored.achievements)
+      ? stored.achievements.filter(function (id) {
+          return (
+            typeof id === 'string' &&
+            ACHIEVEMENTS.some(function (def) {
+              return def.id === id;
+            })
+          );
+        })
+      : [];
     const heroXp = {};
     if (stored.heroXp && typeof stored.heroXp === 'object') {
       Object.keys(stored.heroXp).forEach(function (id) {
@@ -326,20 +403,32 @@
         }
       });
     }
-    const celebration = CELEBRATIONS.some(function (item) { return item.id === stored.celebration; })
+    const celebration = CELEBRATIONS.some(function (item) {
+      return item.id === stored.celebration;
+    })
       ? stored.celebration
       : 'fist-pump';
-    const squad = stored.squad && typeof stored.squad === 'object'
-      && typeof stored.squad.striker === 'string'
-      && typeof stored.squad.goalie === 'string'
-      ? { striker: stored.squad.striker, goalie: stored.squad.goalie }
-      : null;
-    const rivalsBeaten = Array.isArray(stored.rivalsBeaten) ? stored.rivalsBeaten.filter(function (id) {
-      return RIVALS.some(function (rival) { return rival.id === id; });
-    }) : [];
-    const dailyHistory = Array.isArray(stored.dailyHistory) ? stored.dailyHistory.filter(function (date) {
-      return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
-    }).slice(-30) : [];
+    const squad =
+      stored.squad &&
+      typeof stored.squad === 'object' &&
+      typeof stored.squad.striker === 'string' &&
+      typeof stored.squad.goalie === 'string'
+        ? { striker: stored.squad.striker, goalie: stored.squad.goalie }
+        : null;
+    const rivalsBeaten = Array.isArray(stored.rivalsBeaten)
+      ? stored.rivalsBeaten.filter(function (id) {
+          return RIVALS.some(function (rival) {
+            return rival.id === id;
+          });
+        })
+      : [];
+    const dailyHistory = Array.isArray(stored.dailyHistory)
+      ? stored.dailyHistory
+          .filter(function (date) {
+            return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+          })
+          .slice(-30)
+      : [];
     return {
       coins: coins,
       gearOwned: owned,
@@ -412,7 +501,11 @@
     }
     if (unlocked.length) {
       saveProfile();
-      const names = unlocked.map(function (def) { return def.name; }).join(', ');
+      const names = unlocked
+        .map(function (def) {
+          return def.name;
+        })
+        .join(', ');
       commentarySay('Achievement unlocked: ' + names + '!', { priority: true });
       unlocked.forEach(function (def) {
         announce('Achievement unlocked: ' + def.name + '. +' + def.reward + ' coins.');
@@ -455,8 +548,14 @@
     if (!safe) {
       return null;
     }
-    const skin = CUSTOM_OPTIONS.skins.find(function (item) { return item.value === safe.skin; }) || CUSTOM_OPTIONS.skins[0];
-    const kit = CUSTOM_OPTIONS.kits.find(function (item) { return item.value === safe.kitId; }) || CUSTOM_OPTIONS.kits[0];
+    const skin =
+      CUSTOM_OPTIONS.skins.find(function (item) {
+        return item.value === safe.skin;
+      }) || CUSTOM_OPTIONS.skins[0];
+    const kit =
+      CUSTOM_OPTIONS.kits.find(function (item) {
+        return item.value === safe.kitId;
+      }) || CUSTOM_OPTIONS.kits[0];
     return {
       id: 'custom',
       name: safe.name,
@@ -539,9 +638,11 @@
     if (baseIndex >= 0) {
       return CHARACTERS[(baseIndex + 3) % CHARACTERS.length];
     }
-    const hash = String(character.id).split('').reduce(function (total, letter) {
-      return total + letter.charCodeAt(0);
-    }, 0);
+    const hash = String(character.id)
+      .split('')
+      .reduce(function (total, letter) {
+        return total + letter.charCodeAt(0);
+      }, 0);
     return CHARACTERS[hash % CHARACTERS.length];
   }
 
@@ -592,15 +693,20 @@
   const initialPlayRole = PLAY_ROLES[normalisedPlayRole] ? normalisedPlayRole : 'striker';
   const initialRole = initialPlayRole === 'alternate' ? 'striker' : initialPlayRole;
   if (!profile.squad || !characterExists(profile.squad.striker) || !characterExists(profile.squad.goalie)) {
-    const requested = requestedCharacter === 'custom' && !profile.custom
-      ? CHARACTERS[0]
-      : characterById(requestedCharacter);
-    const defaultStriker = initialPlayRole === 'goalie'
-      ? (CHARACTERS.find(function (item) { return item.role === 'striker'; }) || CHARACTERS[0])
-      : requested;
-    const defaultGoalie = initialPlayRole === 'goalie'
-      ? requested
-      : (CHARACTERS.find(function (item) { return item.role === 'goalie'; }) || CHARACTERS[0]);
+    const requested =
+      requestedCharacter === 'custom' && !profile.custom ? CHARACTERS[0] : characterById(requestedCharacter);
+    const defaultStriker =
+      initialPlayRole === 'goalie'
+        ? CHARACTERS.find(function (item) {
+            return item.role === 'striker';
+          }) || CHARACTERS[0]
+        : requested;
+    const defaultGoalie =
+      initialPlayRole === 'goalie'
+        ? requested
+        : CHARACTERS.find(function (item) {
+            return item.role === 'goalie';
+          }) || CHARACTERS[0];
     profile.squad = { striker: defaultStriker.id, goalie: defaultGoalie.id };
     saveProfile();
   }
@@ -642,7 +748,6 @@
     bestStreakRun: 0,
     matchCoins: 0,
     weeklyBonusAwarded: false,
-    trickHits: 0,
     scoutHits: 0,
     powerCards: { slow: 0, wall: 0, magnet: 0 },
     aimLimit: AIM_SECONDS * 1000,
@@ -689,7 +794,7 @@
     saving: false,
     saveError: '',
     win: false,
-    time: 0,
+    time: 0
   };
 
   function playerCharacter() {
@@ -816,8 +921,13 @@
       utterance.pitch = 1.08;
       utterance.volume = 0.92;
       const voices = window.speechSynthesis.getVoices();
-      const voice = voices.find(function (item) { return /^en-GB/i.test(item.lang); })
-        || voices.find(function (item) { return /^en[-_]/i.test(item.lang); });
+      const voice =
+        voices.find(function (item) {
+          return /^en-GB/i.test(item.lang);
+        }) ||
+        voices.find(function (item) {
+          return /^en[-_]/i.test(item.lang);
+        });
       if (voice) {
         utterance.voice = voice;
       }
@@ -842,8 +952,10 @@
     if (!celebrationEl) {
       return;
     }
-    const chosen = CELEBRATIONS.find(function (item) { return item.id === profile.celebration; })
-      || CELEBRATIONS[0];
+    const chosen =
+      CELEBRATIONS.find(function (item) {
+        return item.id === profile.celebration;
+      }) || CELEBRATIONS[0];
     const celebration = celebrationUnlocked(chosen) ? chosen : CELEBRATIONS[0];
     celebrationEl.textContent = celebration.text;
     celebrationEl.classList.remove('is-hidden');
@@ -913,11 +1025,14 @@
     const role = ROLES[state.role];
     hudRoleEl.textContent = role.label;
     hudNameEl.textContent = state.character.name;
-    hudMetaEl.textContent = state.character.country + ' · #' + state.character.number
-      + (state.cup && state.cup.active ? ' · Cup ' + CUP_STAGES[state.cup.stage].short : '')
-      + (state.duel && state.duel.active ? ' · ' + state.duel.names[state.duel.turn] : '')
-      + (state.rivalId ? ' · Rival ' + characterById(state.rivalId).shortName : '')
-      + (state.trickMode ? ' · Trick Shots' : '');
+    hudMetaEl.textContent =
+      state.character.country +
+      ' · #' +
+      state.character.number +
+      (state.cup && state.cup.active ? ' · Cup ' + CUP_STAGES[state.cup.stage].short : '') +
+      (state.duel && state.duel.active ? ' · ' + state.duel.names[state.duel.turn] : '') +
+      (state.rivalId ? ' · Rival ' + characterById(state.rivalId).shortName : '') +
+      (state.trickMode ? ' · Trick Shots' : '');
     hudCorrectEl.textContent = String(state.correct);
     if (hudStreakEl) {
       if (state.streak >= 2) {
@@ -938,10 +1053,17 @@
       const result = state.roundResults[i];
       if (result) {
         pip.classList.add(result.correct ? 'is-success' : 'is-fail');
-      } else if (i === state.roundIndex && (state.phase === 'question' || state.phase === 'resolve' || (state.trickMode && state.phase === 'aim'))) {
+      } else if (
+        i === state.roundIndex &&
+        (state.phase === 'question' || state.phase === 'resolve' || (state.trickMode && state.phase === 'aim'))
+      ) {
         pip.classList.add('is-current');
       }
-      pip.setAttribute('aria-label', 'Round ' + (i + 1) + (result ? (result.correct ? ': correct' : ': missed') : ': waiting'));
+      pip.setAttribute('role', 'img');
+      pip.setAttribute(
+        'aria-label',
+        'Round ' + (i + 1) + (result ? (result.correct ? ': correct' : ': missed') : ': waiting')
+      );
       hudPipsEl.appendChild(pip);
     }
   }
@@ -951,7 +1073,7 @@
     const aiming = state.phase === 'aim' && state.aimStart;
     const total = aiming ? state.aimLimit : state.roundLimit;
     const startedAt = aiming ? state.aimStart : state.roundStart;
-    const elapsed = (active || aiming) ? Math.max(0, (state.paused ? state.pausedAt : now) - startedAt) : total;
+    const elapsed = active || aiming ? Math.max(0, (state.paused ? state.pausedAt : now) - startedAt) : total;
     const remaining = Math.max(0, total - elapsed);
     const fraction = clamp(remaining / total, 0, 1);
     timerRingFillEl.style.strokeDasharray = String(RING_CIRCUMFERENCE);
@@ -961,7 +1083,7 @@
     timerRingEl.classList.toggle('is-urgent', urgent);
     timerFillEl.style.transform = 'scaleX(' + (active ? fraction : 0) + ')';
     timerFillEl.classList.toggle('is-urgent', urgent);
-    const shown = (active || aiming) ? remaining : (state.answerElapsed || 0);
+    const shown = active || aiming ? remaining : state.answerElapsed || 0;
     if (!aiming) {
       questionClockEl.textContent = (shown / 1000).toFixed(1) + 's';
       questionClockEl.classList.toggle('is-urgent', urgent);
@@ -980,7 +1102,12 @@
       button.className = 'choice';
       button.dataset.index = String(choiceIndex);
       button.setAttribute('aria-label', 'Answer ' + 'ABC'[choiceIndex] + ': ' + choice);
-      button.innerHTML = '<span class="choice-key">' + 'ABC'[choiceIndex] + '</span><span class="choice-text">' + escapeHtml(choice) + '</span>';
+      button.innerHTML =
+        '<span class="choice-key">' +
+        'ABC'[choiceIndex] +
+        '</span><span class="choice-text">' +
+        escapeHtml(choice) +
+        '</span>';
       questionChoicesEl.appendChild(button);
     });
     questionEl.classList.remove('is-hidden');
@@ -1035,9 +1162,7 @@
   }
 
   function aimInstruction() {
-    return state.role === 'goalie'
-      ? 'Left, centre or right · up or stay.'
-      : 'Left, centre or right · high or low.';
+    return state.role === 'goalie' ? 'Left, centre or right · up or stay.' : 'Left, centre or right · high or low.';
   }
 
   function buildOutcome(success, reason, zoneId) {
@@ -1100,15 +1225,19 @@
 
   function defaultAimZoneId() {
     const open = unblockedAimZones();
-    const centre = open.find(function (zone) { return zone.id === 'center-low'; });
+    const centre = open.find(function (zone) {
+      return zone.id === 'center-low';
+    });
     return (centre || open[0] || AIM_ZONES[0]).id;
   }
 
   function aimPromptDefault() {
     if (state.wall && !state.wall.broken) {
-      const labels = state.wall.zones.map(function (id) {
-        return AIM_ZONE_BY_ID[id] ? AIM_ZONE_BY_ID[id].label : id;
-      }).join(' and ');
+      const labels = state.wall.zones
+        .map(function (id) {
+          return AIM_ZONE_BY_ID[id] ? AIM_ZONE_BY_ID[id].label : id;
+        })
+        .join(' and ');
       return 'The wall blocks ' + labels + '. Pick a corner or use Wall Breaker.';
     }
     return aimInstruction();
@@ -1127,9 +1256,8 @@
 
   function setupAimExtras() {
     state.wall = null;
-    const wallRound = state.playRole === 'alternate'
-      ? state.roundIndex === 2
-      : (state.roundIndex === 1 || state.roundIndex === 3);
+    const wallRound =
+      state.playRole === 'alternate' ? state.roundIndex === 2 : state.roundIndex === 1 || state.roundIndex === 3;
     if (state.role === 'striker' && wallRound) {
       const side = Math.random() < 0.5 ? 'left-low' : 'right-low';
       const fullWall = state.roundIndex >= 2;
@@ -1141,13 +1269,19 @@
     }
     const open = unblockedAimZones();
     const opponent = activeOpponent(state.character);
-    const scout = open[hashString(opponent.id + ':' + state.role + ':' + state.roundIndex) % open.length] || open[0] || AIM_ZONES[0];
+    const scout =
+      open[hashString(opponent.id + ':' + state.role + ':' + state.roundIndex) % open.length] ||
+      open[0] ||
+      AIM_ZONES[0];
     state.scoutZone = scout.id;
     const scoutLabel = zoneLabel(scout).toLowerCase();
-    state.scoutText = state.role === 'goalie'
-      ? escapeHtml(opponent.name) + ' loves the ' + escapeHtml(scoutLabel) + ' zone. Save there for bonus coins.'
-      : escapeHtml(opponent.name) + ' is slow to the ' + escapeHtml(scoutLabel) + ' zone. Hit it for bonus coins.';
-    const bonusPool = open.filter(function (zone) { return zone.id !== scout.id; });
+    state.scoutText =
+      state.role === 'goalie'
+        ? escapeHtml(opponent.name) + ' loves the ' + escapeHtml(scoutLabel) + ' zone. Save there for bonus coins.'
+        : escapeHtml(opponent.name) + ' is slow to the ' + escapeHtml(scoutLabel) + ' zone. Hit it for bonus coins.';
+    const bonusPool = open.filter(function (zone) {
+      return zone.id !== scout.id;
+    });
     state.bonusTarget = (bonusPool[Math.floor(Math.random() * bonusPool.length)] || scout).id;
   }
 
@@ -1169,13 +1303,25 @@
       aimPowersEl.classList.add('is-hidden');
       return;
     }
-    aimPowersEl.innerHTML = ids.map(function (id) {
-      const power = POWER_UPS[id];
-      return '<button class="power-card" type="button" data-power="' + id + '" title="' + escapeHtml(power.description) + '">'
-        + '<span class="power-card-name">' + escapeHtml(power.name) + '</span>'
-        + '<span class="power-card-count">x' + state.powerCards[id] + '</span>'
-        + '</button>';
-    }).join('');
+    aimPowersEl.innerHTML = ids
+      .map(function (id) {
+        const power = POWER_UPS[id];
+        return (
+          '<button class="power-card" type="button" data-power="' +
+          id +
+          '" title="' +
+          escapeHtml(power.description) +
+          '">' +
+          '<span class="power-card-name">' +
+          escapeHtml(power.name) +
+          '</span>' +
+          '<span class="power-card-count">x' +
+          state.powerCards[id] +
+          '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
     aimPowersEl.classList.remove('is-hidden');
   }
 
@@ -1203,12 +1349,29 @@
       if (zone.id === state.bonusTarget) {
         badges += '<span class="aim-zone-badge aim-zone-badge--bonus">+10</span>';
       }
-      const aria = 'Aim ' + label + (blocked ? ', blocked by the wall' : '') + (zone.id === state.scoutZone ? ', scout target' : '') + (zone.id === state.bonusTarget ? ', trick-shot target' : '');
-      return '<button class="' + classes.join(' ') + '" type="button" data-zone="' + zone.id + '" aria-label="' + escapeHtml(aria) + '">'
-        + badges
-        + '<span class="aim-zone-arrow" aria-hidden="true">' + zone.arrow + '</span>'
-        + '<span class="aim-zone-label">' + escapeHtml(label) + '</span>'
-        + '</button>';
+      const aria =
+        'Aim ' +
+        label +
+        (blocked ? ', blocked by the wall' : '') +
+        (zone.id === state.scoutZone ? ', scout target' : '') +
+        (zone.id === state.bonusTarget ? ', trick-shot target' : '');
+      return (
+        '<button class="' +
+        classes.join(' ') +
+        '" type="button" data-zone="' +
+        zone.id +
+        '" aria-label="' +
+        escapeHtml(aria) +
+        '">' +
+        badges +
+        '<span class="aim-zone-arrow" aria-hidden="true">' +
+        zone.arrow +
+        '</span>' +
+        '<span class="aim-zone-label">' +
+        escapeHtml(label) +
+        '</span>' +
+        '</button>'
+      );
     }).join('');
   }
 
@@ -1216,8 +1379,8 @@
     const goal = layout.goal;
     const insetX = Math.max(4, goal.w * 0.03);
     const insetY = Math.max(4, goal.h * 0.07);
-    aimGridEl.style.left = (goal.x + insetX) + 'px';
-    aimGridEl.style.top = (goal.y + insetY) + 'px';
+    aimGridEl.style.left = goal.x + insetX + 'px';
+    aimGridEl.style.top = goal.y + insetY + 'px';
     aimGridEl.style.width = Math.max(30, goal.w - insetX * 2) + 'px';
     aimGridEl.style.height = Math.max(24, goal.h - insetY * 2) + 'px';
   }
@@ -1338,7 +1501,11 @@
     positionAimGrid(layout);
     resetAimTrail();
     updateAimUi(performance.now());
-    announce(state.trickMode ? 'Trick shot ' + (state.trickShots + 1) + ' of 5. Hit the gold target.' : 'Correct. Swipe or tap a zone to ' + (state.role === 'goalie' ? 'make the save.' : 'shoot.'));
+    announce(
+      state.trickMode
+        ? 'Trick shot ' + (state.trickShots + 1) + ' of 5. Hit the gold target.'
+        : 'Correct. Swipe or tap a zone to ' + (state.role === 'goalie' ? 'make the save.' : 'shoot.')
+    );
   }
 
   function hideAim() {
@@ -1479,7 +1646,7 @@
       aimTrailEl.style.left = drag.sx + 'px';
       aimTrailEl.style.top = drag.sy + 'px';
       aimTrailEl.style.width = distance + 'px';
-      aimTrailEl.style.transform = 'rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg)';
+      aimTrailEl.style.transform = 'rotate(' + (Math.atan2(dy, dx) * 180) / Math.PI + 'deg)';
       aimTrailEl.classList.add('is-visible');
       const pointZone = zoneAtPoint(event.clientX, event.clientY);
       const zone = pointZone || (distance > 22 ? zoneFromSwipe(dx, dy) : drag.startZone) || null;
@@ -1537,7 +1704,8 @@
     state.roundIndex = index;
     state.round = state.rounds[index];
     state.role = state.playRole === 'alternate' ? (index % 2 === 0 ? 'striker' : 'goalie') : state.playRole;
-    state.character = state.duel && state.duel.active ? characterById(state.duel.heroes[state.duel.turn]) : squadCharacter(state.role);
+    state.character =
+      state.duel && state.duel.active ? characterById(state.duel.heroes[state.duel.turn]) : squadCharacter(state.role);
     state.phase = 'question';
     state.selected = null;
     state.outcome = null;
@@ -1554,9 +1722,15 @@
     showRoleCallout();
     updateTimerUi(performance.now());
     showBanner(
-      (state.cup && state.cup.active ? CUP_STAGES[state.cup.stage].short + ' · ' : '') + 'Round ' + (index + 1) + ' of ' + ROUNDS,
+      (state.cup && state.cup.active ? CUP_STAGES[state.cup.stage].short + ' · ' : '') +
+        'Round ' +
+        (index + 1) +
+        ' of ' +
+        ROUNDS,
       state.round.typeLabel,
-      state.role === 'striker' ? 'Answer fast, then flick to bury the penalty.' : 'Answer fast, then flick to make the save.',
+      state.role === 'striker'
+        ? 'Answer fast, then flick to bury the penalty.'
+        : 'Answer fast, then flick to make the save.',
       'is-neutral',
       1000
     );
@@ -1571,25 +1745,36 @@
   function showDuelSetup() {
     const p1 = squadCharacter('striker');
     const p2 = opponentFor(p1);
-    const html = ''
-      + '<div class="panel duel-panel">'
-      + '  <p class="panel-kicker">Friend Duel</p>'
-      + '  <h2 class="result-heading">Pass and play</h2>'
-      + '  <p class="result-sub">Two players take turns on this device. Both play as strikers with the same question mode and stadium. Highest score wins; ties go to the faster total answer time.</p>'
-      + '  <div class="duel-setup">'
-      + '    <label class="score-label" for="duel-p1">Player 1</label>'
-      + '    <input id="duel-p1" class="score-input" type="text" maxlength="18" value="' + escapeHtml(state.playerName || 'Player 1') + '" autocomplete="off">'
-      + '    <div class="duel-hero"><span class="duel-dot" style="background:' + p1.kit + '"></span>' + escapeHtml(p1.name) + '</div>'
-      + '    <label class="score-label" for="duel-p2">Player 2</label>'
-      + '    <input id="duel-p2" class="score-input" type="text" maxlength="18" value="Player 2" autocomplete="off">'
-      + '    <div class="duel-hero"><span class="duel-dot" style="background:' + p2.kit + '"></span>' + escapeHtml(p2.name) + '</div>'
-      + '  </div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="duel-start">Start Player 1</button>'
-      + '    <button class="btn btn-ghost" type="button" data-action="arcade-return">Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel duel-panel">' +
+      '  <p class="panel-kicker">Friend Duel</p>' +
+      '  <h2 class="result-heading">Pass and play</h2>' +
+      '  <p class="result-sub">Two players take turns on this device. Both play as strikers with the same question mode and stadium. Highest score wins; ties go to the faster total answer time.</p>' +
+      '  <div class="duel-setup">' +
+      '    <label class="score-label" for="duel-p1">Player 1</label>' +
+      '    <input id="duel-p1" class="score-input" type="text" maxlength="18" value="' +
+      escapeHtml(state.playerName || 'Player 1') +
+      '" autocomplete="off">' +
+      '    <div class="duel-hero"><span class="duel-dot" style="background:' +
+      p1.kit +
+      '"></span>' +
+      escapeHtml(p1.name) +
+      '</div>' +
+      '    <label class="score-label" for="duel-p2">Player 2</label>' +
+      '    <input id="duel-p2" class="score-input" type="text" maxlength="18" value="Player 2" autocomplete="off">' +
+      '    <div class="duel-hero"><span class="duel-dot" style="background:' +
+      p2.kit +
+      '"></span>' +
+      escapeHtml(p2.name) +
+      '</div>' +
+      '  </div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="duel-start">Start Player 1</button>' +
+      '    <button class="btn btn-ghost" type="button" data-action="arcade-return">Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'duel-setup' });
   }
 
   function startDuel() {
@@ -1635,18 +1820,37 @@
 
   function showDuelHandoff(result) {
     const nextName = state.duel.names[1];
-    const html = ''
-      + '<div class="panel duel-panel">'
-      + '  <p class="panel-kicker">Friend Duel · Player 1</p>'
-      + '  <h2 class="result-heading">' + escapeHtml(result.name) + ' scores</h2>'
-      + '  <p class="result-sub">' + escapeHtml(result.name) + ' answered <strong>' + result.correct + '/5</strong> in <strong>' + formatTime(result.totalMs) + '</strong>. Pass the device to <strong>' + escapeHtml(nextName) + '</strong>.</p>'
-      + '  <div class="duel-scoreline"><span>' + escapeHtml(result.name) + '</span><strong>' + result.correct + '/5</strong><em>' + formatTime(result.totalMs) + '</em></div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="duel-next">Start ' + escapeHtml(nextName) + '</button>'
-      + '    <button class="btn btn-ghost" type="button" data-action="title">Quit to team sheet</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel duel-panel">' +
+      '  <p class="panel-kicker">Friend Duel · Player 1</p>' +
+      '  <h2 class="result-heading">' +
+      escapeHtml(result.name) +
+      ' scores</h2>' +
+      '  <p class="result-sub">' +
+      escapeHtml(result.name) +
+      ' answered <strong>' +
+      result.correct +
+      '/5</strong> in <strong>' +
+      formatTime(result.totalMs) +
+      '</strong>. Pass the device to <strong>' +
+      escapeHtml(nextName) +
+      '</strong>.</p>' +
+      '  <div class="duel-scoreline"><span>' +
+      escapeHtml(result.name) +
+      '</span><strong>' +
+      result.correct +
+      '/5</strong><em>' +
+      formatTime(result.totalMs) +
+      '</em></div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="duel-next">Start ' +
+      escapeHtml(nextName) +
+      '</button>' +
+      '    <button class="btn btn-ghost" type="button" data-action="title">Quit to team sheet</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'duel-handoff' });
   }
 
   function showDuelFinal() {
@@ -1663,27 +1867,52 @@
       saveProfile();
       checkAchievements();
     }
-    const html = ''
-      + '<div class="panel duel-panel">'
-      + '  <p class="panel-kicker">Friend Duel · Full time</p>'
-      + '  <div class="ribbon ' + (winner ? 'is-gold' : '') + '">' + (winner ? escapeHtml(winner.name) + ' wins!' : 'Draw!') + '</div>'
-      + '  <h2 class="result-heading">' + (winner ? 'What a duel!' : 'Honours even!') + '</h2>'
-      + '  <div class="duel-results">'
-      + '    <div class="duel-result-card ' + (winner === a ? 'is-winner' : '') + '"><span>' + escapeHtml(a.name) + '</span><strong>' + a.correct + '/5</strong><em>' + formatTime(a.totalMs) + '</em></div>'
-      + '    <div class="duel-result-card ' + (winner === b ? 'is-winner' : '') + '"><span>' + escapeHtml(b.name) + '</span><strong>' + b.correct + '/5</strong><em>' + formatTime(b.totalMs) + '</em></div>'
-      + '  </div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="duel-again">Duel again</button>'
-      + '    <button class="btn btn-ghost" type="button" data-action="title">Back to team sheet</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel duel-panel">' +
+      '  <p class="panel-kicker">Friend Duel · Full time</p>' +
+      '  <div class="ribbon ' +
+      (winner ? 'is-gold' : '') +
+      '">' +
+      (winner ? escapeHtml(winner.name) + ' wins!' : 'Draw!') +
+      '</div>' +
+      '  <h2 class="result-heading">' +
+      (winner ? 'What a duel!' : 'Honours even!') +
+      '</h2>' +
+      '  <div class="duel-results">' +
+      '    <div class="duel-result-card ' +
+      (winner === a ? 'is-winner' : '') +
+      '"><span>' +
+      escapeHtml(a.name) +
+      '</span><strong>' +
+      a.correct +
+      '/5</strong><em>' +
+      formatTime(a.totalMs) +
+      '</em></div>' +
+      '    <div class="duel-result-card ' +
+      (winner === b ? 'is-winner' : '') +
+      '"><span>' +
+      escapeHtml(b.name) +
+      '</span><strong>' +
+      b.correct +
+      '/5</strong><em>' +
+      formatTime(b.totalMs) +
+      '</em></div>' +
+      '  </div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="duel-again">Duel again</button>' +
+      '    <button class="btn btn-ghost" type="button" data-action="title">Back to team sheet</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'duel-final' });
     announce(winner ? winner.name + ' wins the duel!' : 'The duel is a draw!');
   }
 
   function startRival(rivalId) {
     clearModeState('rival');
-    const rival = RIVALS.find(function (item) { return item.id === rivalId; });
+    const rival = RIVALS.find(function (item) {
+      return item.id === rivalId;
+    });
     if (!rival) {
       return;
     }
@@ -1862,29 +2091,50 @@
     checkAchievements();
     const best = profile.trickBest;
     const coins = state.matchCoins;
-    const html = ''
-      + '<div class="panel">'
-      + '  <p class="panel-kicker">Trick Shots</p>'
-      + '  <div class="ribbon ' + (state.trickHits === 5 ? 'is-gold' : '') + '">' + (state.trickHits === 5 ? 'Perfect round' : 'Round complete') + '</div>'
-      + '  <h2 class="result-heading">' + state.trickHits + ' / 5 targets</h2>'
-      + '  <p class="result-sub">' + (state.trickHits === 5 ? 'Five out of five! A perfect trick-shot round.' : 'Best round: ' + best + ' / 5. Keep practising those corners.') + '</p>'
-      + '  <div class="stats-grid">'
-      + '    <div class="stat"><span class="stat-label">Targets</span><span class="stat-value is-accent">' + state.trickHits + '/5</span></div>'
-      + '    <div class="stat"><span class="stat-label">Coins earned</span><span class="stat-value is-green">+' + coins + '</span></div>'
-      + '    <div class="stat"><span class="stat-label">Best ever</span><span class="stat-value">' + best + '/5</span></div>'
-      + '    <div class="stat"><span class="stat-label">Hero level</span><span class="stat-value">LV ' + heroLevelFor(state.character.id) + '</span></div>'
-      + '  </div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="trick-start">Play again</button>'
-      + '    <div class="actions-row">'
-      + '      <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>'
-      + '      <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>'
-      + '    </div>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel">' +
+      '  <p class="panel-kicker">Trick Shots</p>' +
+      '  <div class="ribbon ' +
+      (state.trickHits === 5 ? 'is-gold' : '') +
+      '">' +
+      (state.trickHits === 5 ? 'Perfect round' : 'Round complete') +
+      '</div>' +
+      '  <h2 class="result-heading">' +
+      state.trickHits +
+      ' / 5 targets</h2>' +
+      '  <p class="result-sub">' +
+      (state.trickHits === 5
+        ? 'Five out of five! A perfect trick-shot round.'
+        : 'Best round: ' + best + ' / 5. Keep practising those corners.') +
+      '</p>' +
+      '  <div class="stats-grid">' +
+      '    <div class="stat"><span class="stat-label">Targets</span><span class="stat-value is-accent">' +
+      state.trickHits +
+      '/5</span></div>' +
+      '    <div class="stat"><span class="stat-label">Coins earned</span><span class="stat-value is-green">+' +
+      coins +
+      '</span></div>' +
+      '    <div class="stat"><span class="stat-label">Best ever</span><span class="stat-value">' +
+      best +
+      '/5</span></div>' +
+      '    <div class="stat"><span class="stat-label">Hero level</span><span class="stat-value">LV ' +
+      heroLevelFor(state.character.id) +
+      '</span></div>' +
+      '  </div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="trick-start">Play again</button>' +
+      '    <div class="actions-row">' +
+      '      <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>' +
+      '      <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'trick-result' });
     Sound.fanfare();
-    commentarySay(state.trickHits === 5 ? 'Perfect trick-shot round!' : 'Trick-shot round complete.', { priority: true });
+    commentarySay(state.trickHits === 5 ? 'Perfect trick-shot round!' : 'Trick-shot round complete.', {
+      priority: true
+    });
     announce('Trick shots complete. ' + state.trickHits + ' out of 5 targets.');
   }
 
@@ -1950,7 +2200,8 @@
     state.aimLayout = null;
     state.shareCardData = '';
     state.role = state.playRole === 'alternate' ? 'striker' : state.playRole;
-    state.character = state.duel && state.duel.active ? characterById(state.duel.heroes[state.duel.turn]) : squadCharacter(state.role);
+    state.character =
+      state.duel && state.duel.active ? characterById(state.duel.heroes[state.duel.turn]) : squadCharacter(state.role);
     hideAim();
     state.venue = VENUE_BY_ID[state.venueId] || VENUES[0];
     state.overlayReturn = 'title';
@@ -1962,8 +2213,16 @@
     openQuestion(0);
     Sound.whistle(false);
     Sound.chant(state.venue.id);
-    commentarySay((state.cup ? CUP_STAGES[state.cup.stage].name + '! ' : '') + 'Shootout time! ' + state.character.name + ' is ready.', { priority: true });
-    announce('Shootout started. You are the ' + ROLES[state.role].label.toLowerCase() + ' with ' + state.character.name + '.');
+    commentarySay(
+      (state.cup ? CUP_STAGES[state.cup.stage].name + '! ' : '') +
+        'Shootout time! ' +
+        state.character.name +
+        ' is ready.',
+      { priority: true }
+    );
+    announce(
+      'Shootout started. You are the ' + ROLES[state.role].label.toLowerCase() + ' with ' + state.character.name + '.'
+    );
   }
 
   function chooseAnswer(index) {
@@ -2103,7 +2362,9 @@
         Sound.save();
         showBanner('TRICK SHOT', 'MISSED!', 'The keeper gets that one. Try the next target.', 'is-bad', 1350);
       }
-      commentarySay(outcome.success ? 'Bullseye! Right in the target.' : 'So close! The keeper got there.', { priority: true });
+      commentarySay(outcome.success ? 'Bullseye! Right in the target.' : 'So close! The keeper got there.', {
+        priority: true
+      });
       updateHud();
       updateTimerUi(performance.now());
       return;
@@ -2210,10 +2471,14 @@
       saveProfile();
       checkAchievements();
       showCelebration();
-      const celebration = CELEBRATIONS.find(function (item) { return item.id === profile.celebration; }) || CELEBRATIONS[0];
-      const line = state.role === 'striker'
-        ? state.character.name + ' scores! ' + celebration.text
-        : 'What a save by ' + state.character.name + '! ' + celebration.text;
+      const celebration =
+        CELEBRATIONS.find(function (item) {
+          return item.id === profile.celebration;
+        }) || CELEBRATIONS[0];
+      const line =
+        state.role === 'striker'
+          ? state.character.name + ' scores! ' + celebration.text
+          : 'What a save by ' + state.character.name + '! ' + celebration.text;
       commentarySay(line, { priority: true });
     } else if (outcome.kind === 'wide') {
       commentarySay('Just wide! The keeper breathes again.', { priority: true });
@@ -2304,7 +2569,9 @@
       }
     }
     if (state.rivalId) {
-      const rival = RIVALS.find(function (item) { return item.id === state.rivalId; });
+      const rival = RIVALS.find(function (item) {
+        return item.id === state.rivalId;
+      });
       if (rival) {
         const already = profile.rivalsBeaten.indexOf(rival.id) >= 0;
         state.rivalResult = {
@@ -2336,8 +2603,12 @@
     if (!state.trickMode && state.correct === 5) {
       bumpStat('perfects', 1);
     }
-    const xpBase = 10 + state.correct * 8 + (state.win ? 15 : 0) + (state.correct === 5 ? 25 : 0)
-      + (state.cup && state.cup.active ? 10 : 0);
+    const xpBase =
+      10 +
+      state.correct * 8 +
+      (state.win ? 15 : 0) +
+      (state.correct === 5 ? 25 : 0) +
+      (state.cup && state.cup.active ? 10 : 0);
     if (state.playRole === 'alternate') {
       awardHeroXp(squadCharacter('striker').id, Math.max(6, Math.round(xpBase * 0.6)));
       awardHeroXp(squadCharacter('goalie').id, Math.max(6, Math.round(xpBase * 0.55)));
@@ -2381,27 +2652,56 @@
         awardCoins(25);
         showDuelFinal();
       }
-      commentarySay('Full time! ' + duelResult.name + ' scored ' + duelResult.correct + ' out of 5.', { priority: true });
+      commentarySay('Full time! ' + duelResult.name + ' scored ' + duelResult.correct + ' out of 5.', {
+        priority: true
+      });
       return;
     }
     renderResult();
-    announce(state.win ? 'Shootout won. ' + state.correct + ' out of 5 correct.' : 'Shootout lost. ' + state.correct + ' out of 5 correct.');
-    commentarySay(state.win ? 'Full time! ' + state.character.name + ' wins the shootout!' : 'Full time. The shootout slips away this time.', { priority: true });
+    announce(
+      state.win
+        ? 'Shootout won. ' + state.correct + ' out of 5 correct.'
+        : 'Shootout lost. ' + state.correct + ' out of 5 correct.'
+    );
+    commentarySay(
+      state.win
+        ? 'Full time! ' + state.character.name + ' wins the shootout!'
+        : 'Full time. The shootout slips away this time.',
+      { priority: true }
+    );
   }
 
   function roundStripHtml() {
-    return state.roundResults.map(function (result, index) {
-      const type = result.type === 'math' ? 'Maths' : 'Spell';
-      return '<div class="round-chip ' + (result.correct ? 'is-success' : 'is-fail') + '">'
-        + '<strong>' + (result.correct ? '✓' : '×') + '</strong>'
-        + '<span>R' + (index + 1) + ' ' + type + '</span>'
-        + '</div>';
-    }).join('');
+    return state.roundResults
+      .map(function (result, index) {
+        const type = result.type === 'math' ? 'Maths' : 'Spell';
+        return (
+          '<div class="round-chip ' +
+          (result.correct ? 'is-success' : 'is-fail') +
+          '">' +
+          '<strong>' +
+          (result.correct ? '✓' : '×') +
+          '</strong>' +
+          '<span>R' +
+          (index + 1) +
+          ' ' +
+          type +
+          '</span>' +
+          '</div>'
+        );
+      })
+      .join('');
   }
 
   function resultRibbon() {
     if (state.rivalResult) {
-      return '<div class="ribbon ' + (state.rivalResult.won ? '' : 'is-bad') + '">' + (state.rivalResult.won ? 'Rival beaten' : 'Rival wins') + '</div>';
+      return (
+        '<div class="ribbon ' +
+        (state.rivalResult.won ? '' : 'is-bad') +
+        '">' +
+        (state.rivalResult.won ? 'Rival beaten' : 'Rival wins') +
+        '</div>'
+      );
     }
     if (state.cup && state.cup.active) {
       if (state.cup.failed) {
@@ -2463,20 +2763,51 @@
     const role = ROLES[state.role];
     if (state.rivalResult) {
       if (state.rivalResult.won) {
-        return 'You beat ' + state.rivalResult.name + ' with ' + state.correct + ' of 5.' + (state.rivalResult.firstWin ? ' +' + state.rivalResult.reward + ' coins!' : ' Rival already beaten — no extra reward.') + (state.rivalResult.allBeaten ? ' All five rivals beaten: +100 bonus!' : '');
+        return (
+          'You beat ' +
+          state.rivalResult.name +
+          ' with ' +
+          state.correct +
+          ' of 5.' +
+          (state.rivalResult.firstWin
+            ? ' +' + state.rivalResult.reward + ' coins!'
+            : ' Rival already beaten — no extra reward.') +
+          (state.rivalResult.allBeaten ? ' All five rivals beaten: +100 bonus!' : '')
+        );
       }
       return state.rivalResult.name + ' holds you out this time. You answered ' + state.correct + ' of 5. Try again.';
     }
     if (state.cup && state.cup.active) {
       const stage = CUP_STAGES[state.cup.stage];
       if (state.cup.failed) {
-        return 'The ' + escapeHtml(stage.name.toLowerCase()) + ' got away. You answered ' + state.correct + ' of 5. Try the cup again or play a friendly.';
+        return (
+          'The ' +
+          escapeHtml(stage.name.toLowerCase()) +
+          ' got away. You answered ' +
+          state.correct +
+          ' of 5. Try the cup again or play a friendly.'
+        );
       }
       if (state.cup.stage === CUP_STAGES.length - 1 && state.cup.stageWon) {
-        return 'You won the cup with ' + state.correct + ' of 5! Trophies: ' + profile.trophies + '.' + (state.cup.unlockedGear ? ' Golden Gear unlocked!' : '');
+        return (
+          'You won the cup with ' +
+          state.correct +
+          ' of 5! Trophies: ' +
+          profile.trophies +
+          '.' +
+          (state.cup.unlockedGear ? ' Golden Gear unlocked!' : '')
+        );
       }
       if (state.cup.stageWon) {
-        return 'You answered ' + state.correct + ' of 5 and won the ' + escapeHtml(stage.name.toLowerCase()) + '. Next up: ' + escapeHtml(CUP_STAGES[state.cup.stage + 1].name) + '.';
+        return (
+          'You answered ' +
+          state.correct +
+          ' of 5 and won the ' +
+          escapeHtml(stage.name.toLowerCase()) +
+          '. Next up: ' +
+          escapeHtml(CUP_STAGES[state.cup.stage + 1].name) +
+          '.'
+        );
       }
     }
     if (state.correct === 5) {
@@ -2486,7 +2817,13 @@
       if (state.playRole === 'alternate') {
         return 'You answered ' + state.correct + ' of 5 correctly and won the shootout, switching roles every round.';
       }
-      return 'You answered ' + state.correct + ' of 5 correctly and won the shootout as the ' + role.label.toLowerCase() + '.';
+      return (
+        'You answered ' +
+        state.correct +
+        ' of 5 correctly and won the shootout as the ' +
+        role.label.toLowerCase() +
+        '.'
+      );
     }
     if (state.correct === 2) {
       return 'Two out of five. One more correct answer would have won the shootout.';
@@ -2498,8 +2835,9 @@
     if (!state.cup || !state.cup.active) {
       return '';
     }
-    return '<div class="cup-progress" aria-label="Cup progress">'
-      + CUP_STAGES.map(function (stage, index) {
+    return (
+      '<div class="cup-progress" aria-label="Cup progress">' +
+      CUP_STAGES.map(function (stage, index) {
         let status = 'is-future';
         if (index < state.cup.stage || (index === state.cup.stage && state.cup.stageWon)) {
           status = 'is-done';
@@ -2508,112 +2846,153 @@
         }
         const mark = status === 'is-done' ? '✓' : status === 'is-current' ? '●' : '·';
         return '<span class="cup-step ' + status + '"><em>' + stage.short + '</em><strong>' + mark + '</strong></span>';
-      }).join('<i>›</i>')
-      + '</div>';
+      }).join('<i>›</i>') +
+      '</div>'
+    );
   }
 
   function resultActionsHtml() {
     if (state.daily) {
-      return '<div class="actions">'
-        + '  <button class="btn btn-primary" type="button" data-action="daily-replay">Replay today</button>'
-        + '  <div class="actions-row">'
-        + '    <button class="btn btn-secondary btn-compact" type="button" data-action="title">Team sheet</button>'
-        + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>'
-        + '  </div>'
-        + '</div>';
+      return (
+        '<div class="actions">' +
+        '  <button class="btn btn-primary" type="button" data-action="daily-replay">Replay today</button>' +
+        '  <div class="actions-row">' +
+        '    <button class="btn btn-secondary btn-compact" type="button" data-action="title">Team sheet</button>' +
+        '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>' +
+        '  </div>' +
+        '</div>'
+      );
     }
     if (state.rivalResult) {
-      const currentIndex = RIVALS.findIndex(function (rival) { return rival.id === state.rivalResult.id; });
+      const currentIndex = RIVALS.findIndex(function (rival) {
+        return rival.id === state.rivalResult.id;
+      });
       const next = RIVALS[currentIndex + 1];
       if (state.rivalResult.won && next) {
-        return '<div class="actions">'
-          + '  <button class="btn btn-primary" type="button" data-action="rival-next">Next rival: ' + escapeHtml(next.name) + '</button>'
-          + '  <div class="actions-row actions-row--three">'
-          + '    <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>'
-          + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>'
-          + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>'
-          + '  </div>'
-          + '</div>';
+        return (
+          '<div class="actions">' +
+          '  <button class="btn btn-primary" type="button" data-action="rival-next">Next rival: ' +
+          escapeHtml(next.name) +
+          '</button>' +
+          '  <div class="actions-row actions-row--three">' +
+          '    <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>' +
+          '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>' +
+          '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>' +
+          '  </div>' +
+          '</div>'
+        );
       }
       if (state.rivalResult.won) {
-        return '<div class="actions">'
-          + '  <button class="btn btn-primary" type="button" data-action="arcade">All rivals beaten!</button>'
-          + '  <div class="actions-row">'
-          + '    <button class="btn btn-secondary btn-compact" type="button" data-action="rival-retry">Rematch</button>'
-          + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>'
-          + '  </div>'
-          + '</div>';
+        return (
+          '<div class="actions">' +
+          '  <button class="btn btn-primary" type="button" data-action="arcade">All rivals beaten!</button>' +
+          '  <div class="actions-row">' +
+          '    <button class="btn btn-secondary btn-compact" type="button" data-action="rival-retry">Rematch</button>' +
+          '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>' +
+          '  </div>' +
+          '</div>'
+        );
       }
-      return '<div class="actions">'
-        + '  <button class="btn btn-primary" type="button" data-action="rival-retry">Try rival again</button>'
-        + '  <div class="actions-row actions-row--three">'
-        + '    <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>'
-        + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>'
-        + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>'
-        + '  </div>'
-        + '</div>';
+      return (
+        '<div class="actions">' +
+        '  <button class="btn btn-primary" type="button" data-action="rival-retry">Try rival again</button>' +
+        '  <div class="actions-row actions-row--three">' +
+        '    <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>' +
+        '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>' +
+        '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Team sheet</button>' +
+        '  </div>' +
+        '</div>'
+      );
     }
     if (state.cup && state.cup.active) {
       if (state.cup.failed) {
-        return '<div class="actions">'
-          + '  <button class="btn btn-primary" type="button" data-action="cup-retry">Try cup again</button>'
-          + '  <div class="actions-row actions-row--three">'
-          + '    <button class="btn btn-secondary btn-compact" type="button" data-action="play-again">Friendly</button>'
-          + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>'
-          + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>'
-          + '  </div>'
-          + '</div>';
+        return (
+          '<div class="actions">' +
+          '  <button class="btn btn-primary" type="button" data-action="cup-retry">Try cup again</button>' +
+          '  <div class="actions-row actions-row--three">' +
+          '    <button class="btn btn-secondary btn-compact" type="button" data-action="play-again">Friendly</button>' +
+          '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Board</button>' +
+          '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>' +
+          '  </div>' +
+          '</div>'
+        );
       }
       if (state.cup.stageWon && state.cup.stage < CUP_STAGES.length - 1) {
         const next = CUP_STAGES[state.cup.stage + 1];
-        return '<div class="actions">'
-          + '  <button class="btn btn-primary" type="button" data-action="cup-next">Next: ' + escapeHtml(next.name) + '</button>'
-          + '  <div class="actions-row">'
-          + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Leaderboard</button>'
-          + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>'
-          + '  </div>'
-          + '</div>';
+        return (
+          '<div class="actions">' +
+          '  <button class="btn btn-primary" type="button" data-action="cup-next">Next: ' +
+          escapeHtml(next.name) +
+          '</button>' +
+          '  <div class="actions-row">' +
+          '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Leaderboard</button>' +
+          '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>' +
+          '  </div>' +
+          '</div>'
+        );
       }
-      return '<div class="actions">'
-        + '  <button class="btn btn-primary" type="button" data-action="cup-retry">Start a new cup</button>'
-        + '  <div class="actions-row">'
-        + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Leaderboard</button>'
-        + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>'
-        + '  </div>'
-        + '</div>';
+      return (
+        '<div class="actions">' +
+        '  <button class="btn btn-primary" type="button" data-action="cup-retry">Start a new cup</button>' +
+        '  <div class="actions-row">' +
+        '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Leaderboard</button>' +
+        '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>' +
+        '  </div>' +
+        '</div>'
+      );
     }
-    return '<div class="actions">'
-      + '  <button class="btn btn-secondary" type="button" data-action="play-again">Play again</button>'
-      + '  <div class="actions-row">'
-      + '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Leaderboard</button>'
-      + '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>'
-      + '  </div>'
-      + '</div>';
+    return (
+      '<div class="actions">' +
+      '  <button class="btn btn-secondary" type="button" data-action="play-again">Play again</button>' +
+      '  <div class="actions-row">' +
+      '    <button class="btn btn-secondary btn-compact" type="button" data-action="leaderboard">Leaderboard</button>' +
+      '    <button class="btn btn-ghost btn-compact" type="button" data-action="title">Change hero</button>' +
+      '  </div>' +
+      '</div>'
+    );
   }
 
   function resultSaveHtml() {
     if (state.submitted) {
-      return '<div class="score-form">'
-        + '<p class="panel-kicker">Leaderboard</p>'
-        + '<p class="result-sub">' + (state.savedRank ? 'Saved! You are <strong>#' + state.savedRank + '</strong> on the board.' : 'Score saved to the board.') + '</p>'
-        + '</div>';
+      return (
+        '<div class="score-form">' +
+        '<p class="panel-kicker">Leaderboard</p>' +
+        '<p class="result-sub">' +
+        (state.savedRank
+          ? 'Saved! You are <strong>#' + state.savedRank + '</strong> on the board.'
+          : 'Score saved to the board.') +
+        '</p>' +
+        '</div>'
+      );
     }
     if (state.skippedSave) {
-      return '<div class="score-form">'
-        + '<p class="panel-kicker">Leaderboard</p>'
-        + '<p class="result-sub">Score not saved.</p>'
-        + '</div>';
+      return (
+        '<div class="score-form">' +
+        '<p class="panel-kicker">Leaderboard</p>' +
+        '<p class="result-sub">Score not saved.</p>' +
+        '</div>'
+      );
     }
-    return '<form class="score-form" id="score-form">'
-      + '<label class="score-label" for="score-name">Your name for the leaderboard</label>'
-      + '<input id="score-name" class="score-input" name="name" type="text" value="' + escapeHtml(state.playerName) + '" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="e.g. Sam the Striker">'
-      + '<p class="score-hint">2-24 characters. Ranked by correct answers, then spelling, then total time.</p>'
-      + '<p class="score-status" id="score-status" aria-live="polite">' + escapeHtml(state.saveError) + '</p>'
-      + '<div class="actions-row">'
-      + '  <button class="btn btn-primary" type="submit"' + (state.saving ? ' disabled' : '') + '>' + (state.saving ? 'Saving...' : 'Save score') + '</button>'
-      + '  <button class="btn btn-ghost" type="button" data-action="skip-save">Not now</button>'
-      + '</div>'
-      + '</form>';
+    return (
+      '<form class="score-form" id="score-form">' +
+      '<label class="score-label" for="score-name">Your name for the leaderboard</label>' +
+      '<input id="score-name" class="score-input" name="name" type="text" value="' +
+      escapeHtml(state.playerName) +
+      '" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="e.g. Sam the Striker">' +
+      '<p class="score-hint">2-24 characters. Ranked by correct answers, then spelling, then total time.</p>' +
+      '<p class="score-status" id="score-status" aria-live="polite">' +
+      escapeHtml(state.saveError) +
+      '</p>' +
+      '<div class="actions-row">' +
+      '  <button class="btn btn-primary" type="submit"' +
+      (state.saving ? ' disabled' : '') +
+      '>' +
+      (state.saving ? 'Saving...' : 'Save score') +
+      '</button>' +
+      '  <button class="btn btn-ghost" type="button" data-action="skip-save">Not now</button>' +
+      '</div>' +
+      '</form>'
+    );
   }
 
   function renderResult() {
@@ -2628,33 +3007,63 @@
     const cupKicker = state.cup && state.cup.active ? CUP_STAGES[state.cup.stage].name + ' · ' : '';
     const dailyKicker = state.daily ? 'Daily Challenge · ' + state.daily.date.replace(/-/g, '\u2011') + ' · ' : '';
     const rivalKicker = state.rivalResult ? 'Rival: ' + state.rivalResult.name + ' · ' : '';
-    const html = ''
-      + '<div class="panel">'
-      + '  <p class="panel-kicker">Full time · ' + escapeHtml(dailyKicker) + escapeHtml(rivalKicker) + escapeHtml(cupKicker) + escapeHtml(mode.fullLabel) + ' · ' + escapeHtml(state.venue.name) + '</p>'
-      + resultRibbon()
-      + '  <h2 class="result-heading">' + resultHeading() + '</h2>'
-      + '  <p class="result-sub">' + resultSub() + '</p>'
-      + '  <div class="round-strip">' + roundStripHtml() + '</div>'
-      + '  <div class="stats-grid">'
-      + '    <div class="stat"><span class="stat-label">Correct</span><span class="stat-value is-accent">' + state.correct + '/5</span></div>'
-      + '    <div class="stat"><span class="stat-label">Spelling</span><span class="stat-value is-green">' + spellingValue + '</span></div>'
-      + '    <div class="stat"><span class="stat-label">Maths</span><span class="stat-value">' + mathValue + '</span></div>'
-      + '    <div class="stat"><span class="stat-label">Total time</span><span class="stat-value">' + formatTime(state.totalMs) + '</span></div>'
-      + '  </div>'
-      + '<div class="reward-line">'
-      + '  <span>Coins +' + state.matchCoins + '</span>'
-      + '  <span>Best streak x' + state.bestStreakRun + '</span>'
-      + '  <span>Trick shots ' + state.trickHits + '</span>'
-      + '  <span>Scout hits ' + state.scoutHits + '</span>'
-      + (state.daily ? '  <span>Daily streak ' + profile.dailyStreak + '</span>' : '')
-      + (state.weeklyBonusAwarded ? '  <span>Weekly league +20</span>' : '')
-      + '</div>'
-      + cupProgressHtml()
-      + resultSaveHtml()
-      + '<div class="share-line"><button class="btn btn-secondary btn-compact" type="button" data-action="share-result">Share score card</button></div>'
-      + resultActionsHtml()
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel">' +
+      '  <p class="panel-kicker">Full time · ' +
+      escapeHtml(dailyKicker) +
+      escapeHtml(rivalKicker) +
+      escapeHtml(cupKicker) +
+      escapeHtml(mode.fullLabel) +
+      ' · ' +
+      escapeHtml(state.venue.name) +
+      '</p>' +
+      resultRibbon() +
+      '  <h2 class="result-heading">' +
+      resultHeading() +
+      '</h2>' +
+      '  <p class="result-sub">' +
+      resultSub() +
+      '</p>' +
+      '  <div class="round-strip">' +
+      roundStripHtml() +
+      '</div>' +
+      '  <div class="stats-grid">' +
+      '    <div class="stat"><span class="stat-label">Correct</span><span class="stat-value is-accent">' +
+      state.correct +
+      '/5</span></div>' +
+      '    <div class="stat"><span class="stat-label">Spelling</span><span class="stat-value is-green">' +
+      spellingValue +
+      '</span></div>' +
+      '    <div class="stat"><span class="stat-label">Maths</span><span class="stat-value">' +
+      mathValue +
+      '</span></div>' +
+      '    <div class="stat"><span class="stat-label">Total time</span><span class="stat-value">' +
+      formatTime(state.totalMs) +
+      '</span></div>' +
+      '  </div>' +
+      '<div class="reward-line">' +
+      '  <span>Coins +' +
+      state.matchCoins +
+      '</span>' +
+      '  <span>Best streak x' +
+      state.bestStreakRun +
+      '</span>' +
+      '  <span>Trick shots ' +
+      state.trickHits +
+      '</span>' +
+      '  <span>Scout hits ' +
+      state.scoutHits +
+      '</span>' +
+      (state.daily ? '  <span>Daily streak ' + profile.dailyStreak + '</span>' : '') +
+      (state.weeklyBonusAwarded ? '  <span>Weekly league +20</span>' : '') +
+      '</div>' +
+      cupProgressHtml() +
+      resultSaveHtml() +
+      '<div class="share-line"><button class="btn btn-secondary btn-compact" type="button" data-action="share-result">Share score card</button></div>' +
+      resultActionsHtml() +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'result' });
     if (Sound.isUnlocked()) {
       Sound.startMusic('title');
     }
@@ -2681,7 +3090,8 @@
     const c = canvas.getContext('2d');
     const hero = state.character;
     const name = state.playerName || 'Penalty Hero';
-    const roleLabel = state.playRole === 'alternate' ? 'Alternate roles' : ROLES[state.role] ? ROLES[state.role].label : 'Striker';
+    const roleLabel =
+      state.playRole === 'alternate' ? 'Alternate roles' : ROLES[state.role] ? ROLES[state.role].label : 'Striker';
     const bg = c.createLinearGradient(0, 0, 900, 1200);
     bg.addColorStop(0, '#0b2638');
     bg.addColorStop(0.48, '#07121c');
@@ -2712,7 +3122,17 @@
     c.fillText('PENALTY HEROES', 54, 152);
     c.fillStyle = 'rgba(244, 246, 248, 0.72)';
     c.font = '700 20px "Nunito", sans-serif';
-    c.fillText(state.cup ? 'Cup run · ' + CUP_STAGES[state.cup.stage].name : state.daily ? 'Daily Challenge · ' + state.daily.date : state.rivalResult ? 'Rival beaten · ' + state.rivalResult.name : state.venue.name, 58, 190);
+    c.fillText(
+      state.cup
+        ? 'Cup run · ' + CUP_STAGES[state.cup.stage].name
+        : state.daily
+          ? 'Daily Challenge · ' + state.daily.date
+          : state.rivalResult
+            ? 'Rival beaten · ' + state.rivalResult.name
+            : state.venue.name,
+      58,
+      190
+    );
 
     const avatar = document.createElement('canvas');
     Art.drawAvatar(avatar, hero, 260);
@@ -2787,7 +3207,16 @@
     c.textAlign = 'left';
     c.fillStyle = 'rgba(244, 246, 248, 0.7)';
     c.font = '700 18px "Nunito", sans-serif';
-    c.fillText('Celebration: ' + ((CELEBRATIONS.find(function (item) { return item.id === profile.celebration; }) || CELEBRATIONS[0]).name), 58, 940);
+    c.fillText(
+      'Celebration: ' +
+        (
+          CELEBRATIONS.find(function (item) {
+            return item.id === profile.celebration;
+          }) || CELEBRATIONS[0]
+        ).name,
+      58,
+      940
+    );
     c.fillStyle = 'rgba(244, 246, 248, 0.42)';
     c.font = '700 16px "Nunito", sans-serif';
     c.fillText('penalty-heroes · ' + todayKey(), 58, 1120);
@@ -2844,13 +3273,15 @@
     }
     if (canShareFile) {
       try {
-        navigator.share({
-          files: [file],
-          title: 'Penalty Heroes score',
-          text: (state.playerName || 'Penalty Hero') + ' scored ' + state.correct + '/5 in Penalty Heroes!'
-        }).catch(function () {
-          downloadShareCard(url);
-        });
+        navigator
+          .share({
+            files: [file],
+            title: 'Penalty Heroes score',
+            text: (state.playerName || 'Penalty Hero') + ' scored ' + state.correct + '/5 in Penalty Heroes!'
+          })
+          .catch(function () {
+            downloadShareCard(url);
+          });
         return;
       } catch (error) {}
     }
@@ -2906,15 +3337,17 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).then(function (response) {
-        if (!response.ok && response.status !== 400) {
+      })
+        .then(function (response) {
+          if (!response.ok && response.status !== 400) {
+            remaining.push(payload);
+          }
+          next();
+        })
+        .catch(function () {
           remaining.push(payload);
-        }
-        next();
-      }).catch(function () {
-        remaining.push(payload);
-        next();
-      });
+          next();
+        });
     }
     next();
   }
@@ -2945,59 +3378,91 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
-    }).then(function (response) {
-      return response.json().then(function (body) {
-        if (!response.ok) {
-          const error = new Error(body.error || 'Could not save score');
-          error.status = response.status;
-          throw error;
+    })
+      .then(function (response) {
+        return response.json().then(function (body) {
+          if (!response.ok) {
+            const error = new Error(body.error || 'Could not save score');
+            error.status = response.status;
+            throw error;
+          }
+          return body;
+        });
+      })
+      .then(function (body) {
+        state.saving = false;
+        state.submitted = true;
+        state.savedRank = body.rank;
+        writeStorage(NAME_KEY, name);
+        renderResult();
+        announce('Score saved. Rank ' + body.rank + '.');
+      })
+      .catch(function (error) {
+        state.saving = false;
+        if (error && error.status === 400) {
+          state.saveError = error.message + '. Try a different name.';
+          if (status) {
+            status.textContent = state.saveError;
+          }
+          return;
         }
-        return body;
-      });
-    }).then(function (body) {
-      state.saving = false;
-      state.submitted = true;
-      state.savedRank = body.rank;
-      writeStorage(NAME_KEY, name);
-      renderResult();
-      announce('Score saved. Rank ' + body.rank + '.');
-    }).catch(function (error) {
-      state.saving = false;
-      if (error && error.status === 400) {
-        state.saveError = error.message + '. Try a different name.';
+        queueScore(payload);
+        state.saveError = 'Could not save right now. Your score is queued and will retry later.';
         if (status) {
           status.textContent = state.saveError;
         }
-        return;
-      }
-      queueScore(payload);
-      state.saveError = 'Could not save right now. Your score is queued and will retry later.';
-      if (status) {
-        status.textContent = state.saveError;
-      }
-    });
+      });
   }
 
   function boardRows(entries) {
     if (!entries.length) {
       return '<p class="board-loading">No scores yet. Be the first hero on the board.</p>';
     }
-    let html = '<div class="board-row board-row--head"><span>#</span><span>Name</span><span>Hero</span><span>Spell</span><span>Score</span><span>Time</span></div>';
+    let html =
+      '<div class="board-row board-row--head"><span>#</span><span>Name</span><span>Hero</span><span>Spell</span><span>Score</span><span>Time</span></div>';
     entries.forEach(function (entry) {
       const hero = characterById(entry.character);
       const mode = QUESTION_MODES[entry.mode] || QUESTION_MODES.both;
       const spellTotal = mode.spellingRounds;
       const spellText = spellTotal ? entry.spelling + '/' + spellTotal : '—';
-      const roleLabel = entry.role === 'goalie' ? 'GK' : (entry.role === 'both' || entry.role === 'alternate') ? 'ALT' : 'ST';
+      const roleLabel =
+        entry.role === 'goalie' ? 'GK' : entry.role === 'both' || entry.role === 'alternate' ? 'ALT' : 'ST';
       const heroLabel = escapeHtml(hero.name) + ' · ' + roleLabel + ' · ' + escapeHtml(mode.label);
-      html += '<div class="board-row' + (state.submitted && state.savedRank === entry.rank ? ' is-you' : '') + '">'
-        + '<span>' + entry.rank + '</span>'
-        + '<span class="board-name" title="' + escapeHtml(entry.name) + '">' + escapeHtml(entry.name) + '</span>'
-        + '<span class="board-hero" title="' + escapeHtml(((entry.role === 'both' || entry.role === 'alternate') ? 'Alternate roles' : ROLES[entry.role] ? ROLES[entry.role].label : entry.role) + ' · ' + mode.fullLabel) + '">' + heroLabel + '</span>'
-        + '<span class="board-spell">' + spellText + '</span>'
-        + '<span class="board-score">' + entry.score + '/5</span>'
-        + '<span class="board-time">' + formatTime(entry.durationMs) + '</span>'
-        + '</div>';
+      html +=
+        '<div class="board-row' +
+        (state.submitted && state.savedRank === entry.rank ? ' is-you' : '') +
+        '">' +
+        '<span>' +
+        entry.rank +
+        '</span>' +
+        '<span class="board-name" title="' +
+        escapeHtml(entry.name) +
+        '">' +
+        escapeHtml(entry.name) +
+        '</span>' +
+        '<span class="board-hero" title="' +
+        escapeHtml(
+          (entry.role === 'both' || entry.role === 'alternate'
+            ? 'Alternate roles'
+            : ROLES[entry.role]
+              ? ROLES[entry.role].label
+              : entry.role) +
+            ' · ' +
+            mode.fullLabel
+        ) +
+        '">' +
+        heroLabel +
+        '</span>' +
+        '<span class="board-spell">' +
+        spellText +
+        '</span>' +
+        '<span class="board-score">' +
+        entry.score +
+        '/5</span>' +
+        '<span class="board-time">' +
+        formatTime(entry.durationMs) +
+        '</span>' +
+        '</div>';
     });
     return html;
   }
@@ -3010,36 +3475,44 @@
     const weekly = period === 'weekly';
     fetch('/api/leaderboard?limit=50' + (weekly ? '&period=weekly' : ''), {
       headers: { Accept: 'application/json' }
-    }).then(function (response) {
-      if (!response.ok) {
-        throw new Error('board unavailable');
-      }
-      return response.json();
-    }).then(function (payload) {
-      list.innerHTML = boardRows(payload.entries || []);
-    }).catch(function () {
-      list.innerHTML = '<p class="board-loading">The leaderboard is unavailable right now. Try again soon.</p>';
-    });
+    })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('board unavailable');
+        }
+        return response.json();
+      })
+      .then(function (payload) {
+        list.innerHTML = boardRows(payload.entries || []);
+      })
+      .catch(function () {
+        list.innerHTML = '<p class="board-loading">The leaderboard is unavailable right now. Try again soon.</p>';
+      });
   }
 
   function showLeaderboard(period) {
     const active = period === 'weekly' ? 'weekly' : 'all';
     state.overlayReturn = state.mode === 'result' ? 'result' : 'title';
-    const html = ''
-      + '<div class="panel panel--wide">'
-      + '  <p class="panel-kicker">Global top 50</p>'
-      + '  <h2 class="result-heading">Penalty Heroes board</h2>'
-      + '  <div class="board-tabs">'
-      + '    <button class="board-tab' + (active === 'all' ? ' is-selected' : '') + '" type="button" data-action="board-period" data-period="all">All time</button>'
-      + '    <button class="board-tab' + (active === 'weekly' ? ' is-selected' : '') + '" type="button" data-action="board-period" data-period="weekly">This week</button>'
-      + '  </div>'
-      + '  <p class="result-sub">Ranked by correct answers, then spelling, then total time. Spell shows spelling correct for that run.</p>'
-      + '  <div class="board-list" id="board-list" aria-live="polite"><p class="board-loading">Loading scores...</p></div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="board-back" data-autofocus>Back</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel panel--wide">' +
+      '  <p class="panel-kicker">Global top 50</p>' +
+      '  <h2 class="result-heading">Penalty Heroes board</h2>' +
+      '  <div class="board-tabs">' +
+      '    <button class="board-tab' +
+      (active === 'all' ? ' is-selected' : '') +
+      '" type="button" data-action="board-period" data-period="all">All time</button>' +
+      '    <button class="board-tab' +
+      (active === 'weekly' ? ' is-selected' : '') +
+      '" type="button" data-action="board-period" data-period="weekly">This week</button>' +
+      '  </div>' +
+      '  <p class="result-sub">Ranked by correct answers, then spelling, then total time. Spell shows spelling correct for that run.</p>' +
+      '  <div class="board-list" id="board-list" aria-live="polite" tabindex="0" aria-label="Leaderboard scores"><p class="board-loading">Loading scores...</p></div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="board-back" data-autofocus>Back</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'leaderboard' });
     loadBoard(active);
   }
 
@@ -3055,47 +3528,112 @@
 
   function creatorSwatch(field, value, label, background) {
     const selected = state.creatorDraft[field] === value;
-    return '<button class="creator-swatch' + (selected ? ' is-selected' : '') + '" type="button" data-action="creator-choice" data-field="' + field + '" data-value="' + escapeHtml(value) + '" aria-label="' + escapeHtml(label) + '" aria-pressed="' + selected + '"><span style="background:' + background + '"></span><em>' + escapeHtml(label) + '</em></button>';
+    return (
+      '<button class="creator-swatch' +
+      (selected ? ' is-selected' : '') +
+      '" type="button" data-action="creator-choice" data-field="' +
+      field +
+      '" data-value="' +
+      escapeHtml(value) +
+      '" aria-label="' +
+      escapeHtml(label) +
+      '" aria-pressed="' +
+      selected +
+      '"><span style="background:' +
+      background +
+      '"></span><em>' +
+      escapeHtml(label) +
+      '</em></button>'
+    );
   }
 
   function renderCreator() {
     const draft = state.creatorDraft;
-    const skinOptions = CUSTOM_OPTIONS.skins.map(function (skin) {
-      return creatorSwatch('skin', skin.value, skin.label, skin.value);
-    }).join('');
-    const hairOptions = CUSTOM_OPTIONS.hairColours.map(function (hair) {
-      return creatorSwatch('hairColour', hair.value, hair.label, hair.value);
-    }).join('');
-    const styleOptions = CUSTOM_OPTIONS.hairStyles.map(function (style) {
-      const selected = draft.hairStyle === style.value;
-      return '<button class="creator-pill' + (selected ? ' is-selected' : '') + '" type="button" data-action="creator-choice" data-field="hairStyle" data-value="' + style.value + '" aria-pressed="' + selected + '">' + escapeHtml(style.label) + '</button>';
-    }).join('');
-    const kitOptions = CUSTOM_OPTIONS.kits.map(function (kit) {
-      const selected = draft.kitId === kit.value;
-      return '<button class="creator-kit' + (selected ? ' is-selected' : '') + '" type="button" data-action="creator-choice" data-field="kitId" data-value="' + kit.value + '" aria-label="' + escapeHtml(kit.label) + ' kit" aria-pressed="' + selected + '"><span style="background:' + kit.kit + '"></span><i style="background:' + kit.accent + '"></i><em>' + escapeHtml(kit.label) + '</em></button>';
-    }).join('');
-    const html = ''
-      + '<div class="panel panel--wide creator-panel">'
-      + '  <p class="panel-kicker">Build your player</p>'
-      + '  <h2 class="result-heading">Make your hero</h2>'
-      + '  <p class="result-sub">Create a homegrown star. Your player joins the team sheet and can be used in any role.</p>'
-      + '  <div class="creator-layout">'
-      + '    <div class="creator-preview"><canvas id="creator-preview" class="creator-preview-canvas" aria-label="Custom player preview"></canvas><span id="creator-preview-name" class="creator-preview-name">' + escapeHtml(draft.name) + '</span><span class="creator-preview-note">Live team-sheet preview</span></div>'
-      + '    <div class="creator-fields">'
-      + '      <label class="creator-field"><span>Player name</span><input id="creator-name" class="score-input creator-input" type="text" maxlength="18" value="' + escapeHtml(draft.name) + '" autocomplete="off" autocapitalize="words" spellcheck="false"></label>'
-      + '      <label class="creator-field creator-number"><span>Shirt number</span><input id="creator-number" class="score-input creator-input" type="number" min="1" max="99" value="' + draft.number + '"></label>'
-      + '      <div class="creator-group"><span class="creator-label">Skin</span><div class="creator-swatches">' + skinOptions + '</div></div>'
-      + '      <div class="creator-group"><span class="creator-label">Hair colour</span><div class="creator-swatches">' + hairOptions + '</div></div>'
-      + '      <div class="creator-group"><span class="creator-label">Hair style</span><div class="creator-pills">' + styleOptions + '</div></div>'
-      + '      <div class="creator-group"><span class="creator-label">Kit colour</span><div class="creator-kits">' + kitOptions + '</div></div>'
-      + '    </div>'
-      + '  </div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="creator-save">Save player</button>'
-      + '    <button class="btn btn-ghost" type="button" data-action="creator-cancel">Cancel</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const skinOptions = CUSTOM_OPTIONS.skins
+      .map(function (skin) {
+        return creatorSwatch('skin', skin.value, skin.label, skin.value);
+      })
+      .join('');
+    const hairOptions = CUSTOM_OPTIONS.hairColours
+      .map(function (hair) {
+        return creatorSwatch('hairColour', hair.value, hair.label, hair.value);
+      })
+      .join('');
+    const styleOptions = CUSTOM_OPTIONS.hairStyles
+      .map(function (style) {
+        const selected = draft.hairStyle === style.value;
+        return (
+          '<button class="creator-pill' +
+          (selected ? ' is-selected' : '') +
+          '" type="button" data-action="creator-choice" data-field="hairStyle" data-value="' +
+          style.value +
+          '" aria-pressed="' +
+          selected +
+          '">' +
+          escapeHtml(style.label) +
+          '</button>'
+        );
+      })
+      .join('');
+    const kitOptions = CUSTOM_OPTIONS.kits
+      .map(function (kit) {
+        const selected = draft.kitId === kit.value;
+        return (
+          '<button class="creator-kit' +
+          (selected ? ' is-selected' : '') +
+          '" type="button" data-action="creator-choice" data-field="kitId" data-value="' +
+          kit.value +
+          '" aria-label="' +
+          escapeHtml(kit.label) +
+          ' kit" aria-pressed="' +
+          selected +
+          '"><span style="background:' +
+          kit.kit +
+          '"></span><i style="background:' +
+          kit.accent +
+          '"></i><em>' +
+          escapeHtml(kit.label) +
+          '</em></button>'
+        );
+      })
+      .join('');
+    const html =
+      '' +
+      '<div class="panel panel--wide creator-panel">' +
+      '  <p class="panel-kicker">Build your player</p>' +
+      '  <h2 class="result-heading">Make your hero</h2>' +
+      '  <p class="result-sub">Create a homegrown star. Your player joins the team sheet and can be used in any role.</p>' +
+      '  <div class="creator-layout">' +
+      '    <div class="creator-preview"><canvas id="creator-preview" class="creator-preview-canvas" aria-label="Custom player preview"></canvas><span id="creator-preview-name" class="creator-preview-name">' +
+      escapeHtml(draft.name) +
+      '</span><span class="creator-preview-note">Live team-sheet preview</span></div>' +
+      '    <div class="creator-fields">' +
+      '      <label class="creator-field"><span>Player name</span><input id="creator-name" class="score-input creator-input" type="text" maxlength="18" value="' +
+      escapeHtml(draft.name) +
+      '" autocomplete="off" autocapitalize="words" spellcheck="false"></label>' +
+      '      <label class="creator-field creator-number"><span>Shirt number</span><input id="creator-number" class="score-input creator-input" type="number" min="1" max="99" value="' +
+      draft.number +
+      '"></label>' +
+      '      <div class="creator-group"><span class="creator-label">Skin</span><div class="creator-swatches">' +
+      skinOptions +
+      '</div></div>' +
+      '      <div class="creator-group"><span class="creator-label">Hair colour</span><div class="creator-swatches">' +
+      hairOptions +
+      '</div></div>' +
+      '      <div class="creator-group"><span class="creator-label">Hair style</span><div class="creator-pills">' +
+      styleOptions +
+      '</div></div>' +
+      '      <div class="creator-group"><span class="creator-label">Kit colour</span><div class="creator-kits">' +
+      kitOptions +
+      '</div></div>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="creator-save">Save player</button>' +
+      '    <button class="btn btn-ghost" type="button" data-action="creator-cancel">Cancel</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'creator' });
     renderCreatorPreview();
   }
 
@@ -3134,10 +3672,22 @@
   }
 
   function arcadeCardHtml(action, title, description, meta, accent) {
-    return '<button class="arcade-card' + (accent ? ' arcade-card--' + accent : '') + '" type="button" data-action="' + action + '">'
-      + '<span class="arcade-card-top"><strong>' + escapeHtml(title) + '</strong><em>' + escapeHtml(meta) + '</em></span>'
-      + '<span class="arcade-card-desc">' + escapeHtml(description) + '</span>'
-      + '</button>';
+    return (
+      '<button class="arcade-card' +
+      (accent ? ' arcade-card--' + accent : '') +
+      '" type="button" data-action="' +
+      action +
+      '">' +
+      '<span class="arcade-card-top"><strong>' +
+      escapeHtml(title) +
+      '</strong><em>' +
+      escapeHtml(meta) +
+      '</em></span>' +
+      '<span class="arcade-card-desc">' +
+      escapeHtml(description) +
+      '</span>' +
+      '</button>'
+    );
   }
 
   function dailyCalendarHtml() {
@@ -3147,10 +3697,18 @@
       const key = dateKeyOffset(offset);
       const done = profile.dailyHistory.indexOf(key) >= 0;
       const isToday = key === today;
-      html += '<div class="daily-day' + (done ? ' is-done' : '') + (isToday ? ' is-today' : '') + '">'
-        + '<span>' + escapeHtml(weekdayShort(key)) + '</span>'
-        + '<strong>' + (done ? '✓' : new Date(key + 'T12:00:00Z').getUTCDate()) + '</strong>'
-        + '</div>';
+      html +=
+        '<div class="daily-day' +
+        (done ? ' is-done' : '') +
+        (isToday ? ' is-today' : '') +
+        '">' +
+        '<span>' +
+        escapeHtml(weekdayShort(key)) +
+        '</span>' +
+        '<strong>' +
+        (done ? '✓' : new Date(key + 'T12:00:00Z').getUTCDate()) +
+        '</strong>' +
+        '</div>';
     }
     html += '</div>';
     return html;
@@ -3158,46 +3716,64 @@
 
   function showLeague() {
     state.overlayReturn = 'title';
-    const html = ''
-      + '<div class="panel panel--wide league-panel">'
-      + '  <p class="panel-kicker">Weekly League · Season ' + new Date().getUTCFullYear() + ' · Week ' + currentWeekNumber() + '</p>'
-      + '  <h2 class="result-heading">This week\'s table</h2>'
-      + '  <p class="result-sub">The weekly board resets every Monday at 00:00 UTC. Play a match this week to enter.</p>'
-      + '  <div class="division-legend">'
-      + '    <span><strong>Champions</strong> 5/5</span><span><strong>Gold</strong> 4/5</span><span><strong>Silver</strong> 3/5</span><span><strong>Bronze</strong> 2/5</span><span><strong>Prospect</strong> 0-1</span>'
-      + '  </div>'
-      + '  <div class="board-list league-list" id="league-list" aria-live="polite"><p class="board-loading">Loading this week\'s table...</p></div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
-    fetch('/api/leaderboard?period=weekly&limit=50', { headers: { Accept: 'application/json' } }).then(function (response) {
-      if (!response.ok) {
-        throw new Error('league unavailable');
-      }
-      return response.json();
-    }).then(function (payload) {
-      const entries = payload.entries || [];
-      const list = document.getElementById('league-list');
-      if (!list) {
-        return;
-      }
-      if (!entries.length) {
-        list.innerHTML = '<p class="board-loading">No weekly scores yet. Be the first to play this week.</p>';
-        return;
-      }
-      const mine = entries.find(function (entry) { return entry.name === state.playerName; });
-      const note = mine
-        ? '<p class="league-me">Your week: <strong>#' + mine.rank + '</strong> · ' + mine.score + '/5 · ' + formatTime(mine.durationMs) + ' · ' + divisionForScore(mine.score) + ' division</p>'
-        : '<p class="league-me">Your name is not on this week\'s table yet.</p>';
-      list.innerHTML = note + boardRows(entries.slice(0, 10));
-    }).catch(function () {
-      const list = document.getElementById('league-list');
-      if (list) {
-        list.innerHTML = '<p class="board-loading">The weekly table is unavailable right now.</p>';
-      }
-    });
+    const html =
+      '' +
+      '<div class="panel panel--wide league-panel">' +
+      '  <p class="panel-kicker">Weekly League · Season ' +
+      new Date().getUTCFullYear() +
+      ' · Week ' +
+      currentWeekNumber() +
+      '</p>' +
+      '  <h2 class="result-heading">This week\'s table</h2>' +
+      '  <p class="result-sub">The weekly board resets every Monday at 00:00 UTC. Play a match this week to enter.</p>' +
+      '  <div class="division-legend">' +
+      '    <span><strong>Champions</strong> 5/5</span><span><strong>Gold</strong> 4/5</span><span><strong>Silver</strong> 3/5</span><span><strong>Bronze</strong> 2/5</span><span><strong>Prospect</strong> 0-1</span>' +
+      '  </div>' +
+      '  <div class="board-list league-list" id="league-list" aria-live="polite" tabindex="0" aria-label="Weekly league table"><p class="board-loading">Loading this week\'s table...</p></div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'league' });
+    fetch('/api/leaderboard?period=weekly&limit=50', { headers: { Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('league unavailable');
+        }
+        return response.json();
+      })
+      .then(function (payload) {
+        const entries = payload.entries || [];
+        const list = document.getElementById('league-list');
+        if (!list) {
+          return;
+        }
+        if (!entries.length) {
+          list.innerHTML = '<p class="board-loading">No weekly scores yet. Be the first to play this week.</p>';
+          return;
+        }
+        const mine = entries.find(function (entry) {
+          return entry.name === state.playerName;
+        });
+        const note = mine
+          ? '<p class="league-me">Your week: <strong>#' +
+            mine.rank +
+            '</strong> · ' +
+            mine.score +
+            '/5 · ' +
+            formatTime(mine.durationMs) +
+            ' · ' +
+            divisionForScore(mine.score) +
+            ' division</p>'
+          : '<p class="league-me">Your name is not on this week\'s table yet.</p>';
+        list.innerHTML = note + boardRows(entries.slice(0, 10));
+      })
+      .catch(function () {
+        const list = document.getElementById('league-list');
+        if (list) {
+          list.innerHTML = '<p class="board-loading">The weekly table is unavailable right now.</p>';
+        }
+      });
   }
 
   function showRivals() {
@@ -3206,27 +3782,57 @@
       const isBeaten = beaten.indexOf(rival.id) >= 0;
       const unlocked = isBeaten || index === 0 || beaten.indexOf(RIVALS[index - 1].id) >= 0;
       const character = characterById(rival.id);
-      return '<div class="rival-card' + (isBeaten ? ' is-beaten' : '') + (unlocked ? '' : ' is-locked') + '">'
-        + '<span class="rival-face" style="background:' + character.kit + ';color:' + character.accent + '">' + escapeHtml(character.name.charAt(0)) + '</span>'
-        + '<div class="rival-copy"><strong>' + escapeHtml(rival.name) + ' <em>' + escapeHtml(rival.nickname) + '</em></strong><span>' + escapeHtml(rival.taunt) + '</span></div>'
-        + '<div class="rival-action">'
-        + (unlocked
-          ? '<button class="btn ' + (isBeaten ? 'btn-secondary' : 'btn-primary') + ' btn-compact" type="button" data-action="rival-start" data-rival="' + rival.id + '">' + (isBeaten ? 'Rematch' : 'Challenge') + '</button>'
-          : '<span class="rival-locked">Beat ' + escapeHtml(RIVALS[index - 1].name) + ' first</span>')
-        + '</div>'
-        + '</div>';
+      return (
+        '<div class="rival-card' +
+        (isBeaten ? ' is-beaten' : '') +
+        (unlocked ? '' : ' is-locked') +
+        '">' +
+        '<span class="rival-face" style="background:' +
+        character.kit +
+        ';color:' +
+        character.accent +
+        '">' +
+        escapeHtml(character.name.charAt(0)) +
+        '</span>' +
+        '<div class="rival-copy"><strong>' +
+        escapeHtml(rival.name) +
+        ' <em>' +
+        escapeHtml(rival.nickname) +
+        '</em></strong><span>' +
+        escapeHtml(rival.taunt) +
+        '</span></div>' +
+        '<div class="rival-action">' +
+        (unlocked
+          ? '<button class="btn ' +
+            (isBeaten ? 'btn-secondary' : 'btn-primary') +
+            ' btn-compact" type="button" data-action="rival-start" data-rival="' +
+            rival.id +
+            '">' +
+            (isBeaten ? 'Rematch' : 'Challenge') +
+            '</button>'
+          : '<span class="rival-locked">Beat ' + escapeHtml(RIVALS[index - 1].name) + ' first</span>') +
+        '</div>' +
+        '</div>'
+      );
     }).join('');
-    const html = ''
-      + '<div class="panel panel--wide rivals-panel">'
-      + '  <p class="panel-kicker">Rival Keepers</p>'
-      + '  <h2 class="result-heading">The keeper ladder</h2>'
-      + '  <p class="result-sub">' + beaten.length + ' of ' + RIVALS.length + ' rivals beaten. Each win pays coins. Beat all five for a big bonus.</p>'
-      + '  <div class="rival-list">' + rows + '</div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel panel--wide rivals-panel">' +
+      '  <p class="panel-kicker">Rival Keepers</p>' +
+      '  <h2 class="result-heading">The keeper ladder</h2>' +
+      '  <p class="result-sub">' +
+      beaten.length +
+      ' of ' +
+      RIVALS.length +
+      ' rivals beaten. Each win pays coins. Beat all five for a big bonus.</p>' +
+      '  <div class="rival-list">' +
+      rows +
+      '</div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'rivals' });
   }
 
   function showSquadBuilder() {
@@ -3234,31 +3840,66 @@
     state.squadSlot = slot;
     const striker = squadCharacter('striker');
     const goalie = squadCharacter('goalie');
-    const roster = allCharacters().map(function (character) {
-      const active = (profile.squad[slot] === character.id);
-      return '<button class="squad-roster-card' + (active ? ' is-selected' : '') + '" type="button" data-action="squad-builder-hero" data-character="' + character.id + '">'
-        + '<span class="squad-roster-dot" style="background:' + character.kit + ';border-color:' + character.accent + '"></span>'
-        + '<strong>' + escapeHtml(character.shortName) + '</strong>'
-        + '<span>' + escapeHtml(character.code) + ' · ' + escapeHtml(character.trait) + '</span>'
-        + '</button>';
-    }).join('');
-    const html = ''
-      + '<div class="panel panel--wide squad-panel">'
-      + '  <p class="panel-kicker">Two-Hero Squad</p>'
-      + '  <h2 class="result-heading">Build your Alternate squad</h2>'
-      + '  <p class="result-sub">Pick one hero for striker rounds and one for goalie rounds. Both keep their own level and gear look.</p>'
-      + '  <div class="squad-builder-slots">'
-      + '    <button class="squad-slot-card' + (slot === 'striker' ? ' is-active' : '') + '" type="button" data-action="squad-builder-slot" data-slot="striker"><span>STRIKER</span><strong>' + escapeHtml(striker.name) + '</strong><em>' + escapeHtml(striker.trait) + '</em></button>'
-      + '    <button class="squad-slot-card' + (slot === 'goalie' ? ' is-active' : '') + '" type="button" data-action="squad-builder-slot" data-slot="goalie"><span>GOALIE</span><strong>' + escapeHtml(goalie.name) + '</strong><em>' + escapeHtml(goalie.trait) + '</em></button>'
-      + '  </div>'
-      + '  <p class="score-label">Choose your ' + (slot === 'goalie' ? 'goalie' : 'striker') + '</p>'
-      + '  <div class="squad-roster">' + roster + '</div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="squad-use-alternate">Use squad in Alternate mode</button>'
-      + '    <button class="btn btn-ghost" type="button" data-action="arcade-return">Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const roster = allCharacters()
+      .map(function (character) {
+        const active = profile.squad[slot] === character.id;
+        return (
+          '<button class="squad-roster-card' +
+          (active ? ' is-selected' : '') +
+          '" type="button" data-action="squad-builder-hero" data-character="' +
+          character.id +
+          '">' +
+          '<span class="squad-roster-dot" style="background:' +
+          character.kit +
+          ';border-color:' +
+          character.accent +
+          '"></span>' +
+          '<strong>' +
+          escapeHtml(character.shortName) +
+          '</strong>' +
+          '<span>' +
+          escapeHtml(character.code) +
+          ' · ' +
+          escapeHtml(character.trait) +
+          '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+    const html =
+      '' +
+      '<div class="panel panel--wide squad-panel">' +
+      '  <p class="panel-kicker">Two-Hero Squad</p>' +
+      '  <h2 class="result-heading">Build your Alternate squad</h2>' +
+      '  <p class="result-sub">Pick one hero for striker rounds and one for goalie rounds. Both keep their own level and gear look.</p>' +
+      '  <div class="squad-builder-slots">' +
+      '    <button class="squad-slot-card' +
+      (slot === 'striker' ? ' is-active' : '') +
+      '" type="button" data-action="squad-builder-slot" data-slot="striker"><span>STRIKER</span><strong>' +
+      escapeHtml(striker.name) +
+      '</strong><em>' +
+      escapeHtml(striker.trait) +
+      '</em></button>' +
+      '    <button class="squad-slot-card' +
+      (slot === 'goalie' ? ' is-active' : '') +
+      '" type="button" data-action="squad-builder-slot" data-slot="goalie"><span>GOALIE</span><strong>' +
+      escapeHtml(goalie.name) +
+      '</strong><em>' +
+      escapeHtml(goalie.trait) +
+      '</em></button>' +
+      '  </div>' +
+      '  <p class="score-label">Choose your ' +
+      (slot === 'goalie' ? 'goalie' : 'striker') +
+      '</p>' +
+      '  <div class="squad-roster">' +
+      roster +
+      '</div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="squad-use-alternate">Use squad in Alternate mode</button>' +
+      '    <button class="btn btn-ghost" type="button" data-action="arcade-return">Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'squad' });
   }
 
   function showStyle() {
@@ -3266,24 +3907,44 @@
     const rows = CELEBRATIONS.map(function (item) {
       const unlocked = level >= item.level;
       const equipped = profile.celebration === item.id;
-      return '<button class="style-card' + (equipped ? ' is-equipped' : '') + (unlocked ? '' : ' is-locked') + '" type="button" data-action="celebration" data-celebration="' + item.id + '"' + (unlocked ? '' : ' disabled') + '>'
-        + '<span class="style-emoji">' + (equipped ? '★' : unlocked ? '✓' : 'LV') + '</span>'
-        + '<strong>' + escapeHtml(item.name) + '</strong>'
-        + '<span>' + (unlocked ? item.text : 'Unlocks at profile level ' + item.level) + '</span>'
-        + '</button>';
+      return (
+        '<button class="style-card' +
+        (equipped ? ' is-equipped' : '') +
+        (unlocked ? '' : ' is-locked') +
+        '" type="button" data-action="celebration" data-celebration="' +
+        item.id +
+        '"' +
+        (unlocked ? '' : ' disabled') +
+        '>' +
+        '<span class="style-emoji">' +
+        (equipped ? '★' : unlocked ? '✓' : 'LV') +
+        '</span>' +
+        '<strong>' +
+        escapeHtml(item.name) +
+        '</strong>' +
+        '<span>' +
+        (unlocked ? item.text : 'Unlocks at profile level ' + item.level) +
+        '</span>' +
+        '</button>'
+      );
     }).join('');
-    const html = ''
-      + '<div class="panel panel--wide style-panel">'
-      + '  <p class="panel-kicker">Style &amp; Emotes</p>'
-      + '  <h2 class="result-heading">Celebration wheel</h2>'
-      + '  <p class="result-sub">Profile level <strong>' + level + '</strong>. Earn hero XP by playing matches and level up to unlock new celebrations.</p>'
-      + '  <div class="style-grid">' + rows + '</div>'
-      + '  <p class="score-hint">Your chosen celebration appears after every goal or save. Share your result card from the full-time screen.</p>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel panel--wide style-panel">' +
+      '  <p class="panel-kicker">Style &amp; Emotes</p>' +
+      '  <h2 class="result-heading">Celebration wheel</h2>' +
+      '  <p class="result-sub">Profile level <strong>' +
+      level +
+      '</strong>. Earn hero XP by playing matches and level up to unlock new celebrations.</p>' +
+      '  <div class="style-grid">' +
+      rows +
+      '</div>' +
+      '  <p class="score-hint">Your chosen celebration appears after every goal or save. Share your result card from the full-time screen.</p>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'style' });
   }
 
   function showAchievements() {
@@ -3291,24 +3952,45 @@
       const unlocked = profile.achievements.indexOf(def.id) >= 0;
       const value = achievementValue(def);
       const percent = Math.min(100, Math.round((value / def.target) * 100));
-      return '<div class="achievement-card' + (unlocked ? ' is-unlocked' : '') + '">'
-        + '<span class="achievement-mark">' + (unlocked ? '✓' : '·') + '</span>'
-        + '<div class="achievement-copy"><strong>' + escapeHtml(def.name) + '</strong><span>' + escapeHtml(def.description) + '</span>'
-        + '<div class="achievement-progress"><span style="width:' + percent + '%"></span></div></div>'
-        + '<span class="achievement-reward">' + (unlocked ? 'Unlocked' : Math.min(value, def.target) + '/' + def.target + ' · ' + def.reward + ' coins') + '</span>'
-        + '</div>';
+      return (
+        '<div class="achievement-card' +
+        (unlocked ? ' is-unlocked' : '') +
+        '">' +
+        '<span class="achievement-mark">' +
+        (unlocked ? '✓' : '·') +
+        '</span>' +
+        '<div class="achievement-copy"><strong>' +
+        escapeHtml(def.name) +
+        '</strong><span>' +
+        escapeHtml(def.description) +
+        '</span>' +
+        '<div class="achievement-progress"><span style="width:' +
+        percent +
+        '%"></span></div></div>' +
+        '<span class="achievement-reward">' +
+        (unlocked ? 'Unlocked' : Math.min(value, def.target) + '/' + def.target + ' · ' + def.reward + ' coins') +
+        '</span>' +
+        '</div>'
+      );
     }).join('');
-    const html = ''
-      + '<div class="panel panel--wide achievements-panel">'
-      + '  <p class="panel-kicker">Achievements</p>'
-      + '  <h2 class="result-heading">Badge cabinet</h2>'
-      + '  <p class="result-sub">' + profile.achievements.length + ' of ' + ACHIEVEMENTS.length + ' unlocked. Badges pay coins automatically.</p>'
-      + '  <div class="achievement-list">' + rows + '</div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel panel--wide achievements-panel">' +
+      '  <p class="panel-kicker">Achievements</p>' +
+      '  <h2 class="result-heading">Badge cabinet</h2>' +
+      '  <p class="result-sub">' +
+      profile.achievements.length +
+      ' of ' +
+      ACHIEVEMENTS.length +
+      ' unlocked. Badges pay coins automatically.</p>' +
+      '  <div class="achievement-list" tabindex="0" aria-label="Achievement badges">' +
+      rows +
+      '</div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="arcade-return" data-autofocus>Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'achievements' });
   }
 
   function showDailyPanel() {
@@ -3317,26 +3999,41 @@
     const venue = VENUES[hashString('daily-venue:' + today) % VENUES.length];
     const nextStreak = done
       ? profile.dailyStreak + 1
-      : (profile.lastDailyDate === dateKeyOffset(-1) ? profile.dailyStreak + 1 : 1);
+      : profile.lastDailyDate === dateKeyOffset(-1)
+        ? profile.dailyStreak + 1
+        : 1;
     const nextReward = 20 + Math.min(7, Math.max(1, nextStreak)) * 5;
-    const html = ''
-      + '<div class="panel daily-panel">'
-      + '  <p class="panel-kicker">Daily Challenge</p>'
-      + '  <h2 class="result-heading">Today\'s shootout</h2>'
-      + '  <p class="result-sub">Everyone gets the same seeded questions today. It always uses <strong>Striker</strong>, <strong>Mixed</strong> questions and <strong>' + escapeHtml(venue.name) + '</strong>.</p>'
-      + dailyCalendarHtml()
-      + '  <div class="daily-stats">'
-      + '    <div class="stat"><span class="stat-label">Daily streak</span><span class="stat-value is-accent">' + profile.dailyStreak + '</span></div>'
-      + '    <div class="stat"><span class="stat-label">Today</span><span class="stat-value ' + (done ? 'is-green' : '') + '">' + (done ? 'Played' : 'Ready') + '</span></div>'
-      + '    <div class="stat"><span class="stat-label">Next reward</span><span class="stat-value">' + nextReward + ' coins</span></div>'
-      + '  </div>'
-      + '  <p class="score-hint">Correct answers earn coins as usual. Finish today\'s challenge to build the streak.</p>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="daily-start">' + (done ? 'Replay today' : 'Play today\'s challenge') + '</button>'
-      + '    <button class="btn btn-ghost" type="button" data-action="arcade-return">Back to the Arcade</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel daily-panel">' +
+      '  <p class="panel-kicker">Daily Challenge</p>' +
+      '  <h2 class="result-heading">Today\'s shootout</h2>' +
+      '  <p class="result-sub">Everyone gets the same seeded questions today. It always uses <strong>Striker</strong>, <strong>Mixed</strong> questions and <strong>' +
+      escapeHtml(venue.name) +
+      '</strong>.</p>' +
+      dailyCalendarHtml() +
+      '  <div class="daily-stats">' +
+      '    <div class="stat"><span class="stat-label">Daily streak</span><span class="stat-value is-accent">' +
+      profile.dailyStreak +
+      '</span></div>' +
+      '    <div class="stat"><span class="stat-label">Today</span><span class="stat-value ' +
+      (done ? 'is-green' : '') +
+      '">' +
+      (done ? 'Played' : 'Ready') +
+      '</span></div>' +
+      '    <div class="stat"><span class="stat-label">Next reward</span><span class="stat-value">' +
+      nextReward +
+      ' coins</span></div>' +
+      '  </div>' +
+      '  <p class="score-hint">Correct answers earn coins as usual. Finish today\'s challenge to build the streak.</p>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="daily-start">' +
+      (done ? 'Replay today' : "Play today's challenge") +
+      '</button>' +
+      '    <button class="btn btn-ghost" type="button" data-action="arcade-return">Back to the Arcade</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'daily' });
   }
 
   function showArcade() {
@@ -3347,29 +4044,95 @@
     const doneAchievements = profile.achievements.length;
     const today = todayKey();
     const dailyDone = profile.dailyHistory.indexOf(today) >= 0;
-    const celebration = CELEBRATIONS.find(function (item) { return item.id === profile.celebration; }) || CELEBRATIONS[0];
-    const html = ''
-      + '<div class="panel panel--wide arcade-panel">'
-      + '  <p class="panel-kicker">Game Arcade</p>'
-      + '  <h2 class="result-heading">Pick your challenge</h2>'
-      + '  <p class="result-sub">' + profile.coins + ' coins · ' + profile.trophies + ' trophies · Daily streak ' + profile.dailyStreak + '</p>'
-      + '  <div class="arcade-grid">'
-      + arcadeCardHtml('cup', 'Cup Tournament', 'Three matches. Win the quarter-final, semi-final and final.', 'Trophies ' + profile.trophies, 'gold')
-      + arcadeCardHtml('daily-panel', 'Daily Challenge', 'Fixed questions for everyone. Build a daily streak.', dailyDone ? 'Done today' : 'Play today', 'green')
-      + arcadeCardHtml('trick-start', 'Trick Shots', 'Five targets, no questions. Chase a perfect round.', 'Best ' + profile.trickBest + '/5', 'gold')
-      + arcadeCardHtml('duel-setup', 'Friend Duel', 'Two players, one device. Post your score, then pass it over.', 'Wins ' + profile.duelWins, 'blue')
-      + arcadeCardHtml('rivals-panel', 'Rival Keepers', 'Beat five rival keepers and unlock rewards.', beaten + '/5 beaten', 'red')
-      + arcadeCardHtml('league-panel', 'Weekly League', 'See this week\'s table, divisions and season reset.', 'Week ' + currentWeekNumber(), 'blue')
-      + arcadeCardHtml('achievements-panel', 'Achievements', 'Badges for goals, saves, streaks, cups and tricks.', doneAchievements + '/' + totalAchievements, 'gold')
-      + arcadeCardHtml('style-panel', 'Style & Emotes', 'Choose an unlocked celebration for goals and saves.', celebration.name, 'green')
-      + arcadeCardHtml('squad-manage', 'Two-Hero Squad', 'Pick a separate striker and goalie for Alternate mode.', squadCharacter('striker').shortName + ' + ' + squadCharacter('goalie').shortName, 'blue')
-      + '  </div>'
-      + '  <div class="arcade-footer">'
-      + '    <button class="btn btn-ghost btn-compact" type="button" data-action="toggle-commentary">Commentary: ' + (state.commentary ? 'On' : 'Off') + '</button>'
-      + '    <button class="btn btn-primary" type="button" data-action="arcade-back" data-autofocus>Back to the team sheet</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const celebration =
+      CELEBRATIONS.find(function (item) {
+        return item.id === profile.celebration;
+      }) || CELEBRATIONS[0];
+    const html =
+      '' +
+      '<div class="panel panel--wide arcade-panel">' +
+      '  <p class="panel-kicker">Game Arcade</p>' +
+      '  <h2 class="result-heading">Pick your challenge</h2>' +
+      '  <p class="result-sub">' +
+      profile.coins +
+      ' coins · ' +
+      profile.trophies +
+      ' trophies · Daily streak ' +
+      profile.dailyStreak +
+      '</p>' +
+      '  <div class="arcade-grid">' +
+      arcadeCardHtml(
+        'cup',
+        'Cup Tournament',
+        'Three matches. Win the quarter-final, semi-final and final.',
+        'Trophies ' + profile.trophies,
+        'gold'
+      ) +
+      arcadeCardHtml(
+        'daily-panel',
+        'Daily Challenge',
+        'Fixed questions for everyone. Build a daily streak.',
+        dailyDone ? 'Done today' : 'Play today',
+        'green'
+      ) +
+      arcadeCardHtml(
+        'trick-start',
+        'Trick Shots',
+        'Five targets, no questions. Chase a perfect round.',
+        'Best ' + profile.trickBest + '/5',
+        'gold'
+      ) +
+      arcadeCardHtml(
+        'duel-setup',
+        'Friend Duel',
+        'Two players, one device. Post your score, then pass it over.',
+        'Wins ' + profile.duelWins,
+        'blue'
+      ) +
+      arcadeCardHtml(
+        'rivals-panel',
+        'Rival Keepers',
+        'Beat five rival keepers and unlock rewards.',
+        beaten + '/5 beaten',
+        'red'
+      ) +
+      arcadeCardHtml(
+        'league-panel',
+        'Weekly League',
+        "See this week's table, divisions and season reset.",
+        'Week ' + currentWeekNumber(),
+        'blue'
+      ) +
+      arcadeCardHtml(
+        'achievements-panel',
+        'Achievements',
+        'Badges for goals, saves, streaks, cups and tricks.',
+        doneAchievements + '/' + totalAchievements,
+        'gold'
+      ) +
+      arcadeCardHtml(
+        'style-panel',
+        'Style & Emotes',
+        'Choose an unlocked celebration for goals and saves.',
+        celebration.name,
+        'green'
+      ) +
+      arcadeCardHtml(
+        'squad-manage',
+        'Two-Hero Squad',
+        'Pick a separate striker and goalie for Alternate mode.',
+        squadCharacter('striker').shortName + ' + ' + squadCharacter('goalie').shortName,
+        'blue'
+      ) +
+      '  </div>' +
+      '  <div class="arcade-footer">' +
+      '    <button class="btn btn-ghost btn-compact" type="button" data-action="toggle-commentary">Commentary: ' +
+      (state.commentary ? 'On' : 'Off') +
+      '</button>' +
+      '    <button class="btn btn-primary" type="button" data-action="arcade-back" data-autofocus>Back to the team sheet</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'arcade' });
   }
 
   function showGearShop() {
@@ -3382,60 +4145,98 @@
       if (equipped) {
         actionHtml = '<button class="btn btn-ghost btn-compact" type="button" disabled>Equipped</button>';
       } else if (owned) {
-        actionHtml = '<button class="btn btn-secondary btn-compact" type="button" data-action="gear-equip" data-gear="' + item.id + '">Equip</button>';
+        actionHtml =
+          '<button class="btn btn-secondary btn-compact" type="button" data-action="gear-equip" data-gear="' +
+          item.id +
+          '">Equip</button>';
       } else if (profile.coins >= item.cost) {
-        actionHtml = '<button class="btn btn-primary btn-compact" type="button" data-action="gear-buy" data-gear="' + item.id + '">Buy · ' + item.cost + '</button>';
+        actionHtml =
+          '<button class="btn btn-primary btn-compact" type="button" data-action="gear-buy" data-gear="' +
+          item.id +
+          '">Buy · ' +
+          item.cost +
+          '</button>';
       } else {
-        actionHtml = '<button class="btn btn-ghost btn-compact" type="button" disabled>Need ' + (item.cost - profile.coins) + ' more</button>';
+        actionHtml =
+          '<button class="btn btn-ghost btn-compact" type="button" disabled>Need ' +
+          (item.cost - profile.coins) +
+          ' more</button>';
       }
-      return '<div class="gear-card' + (equipped ? ' is-equipped' : '') + '">'
-        + '<div class="gear-swatch" style="--gear-accent:' + item.accent + ';--gear-boot:' + (item.bootColor || '#f4f6f8') + ';--gear-glove:' + (item.gloveColor || '#f4f6f8') + '"><span></span></div>'
-        + '<div class="gear-copy"><strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.perk) + '</span></div>'
-        + '<div class="gear-action">' + actionHtml + '</div>'
-        + '</div>';
+      return (
+        '<div class="gear-card' +
+        (equipped ? ' is-equipped' : '') +
+        '">' +
+        '<div class="gear-swatch" style="--gear-accent:' +
+        item.accent +
+        ';--gear-boot:' +
+        (item.bootColor || '#f4f6f8') +
+        ';--gear-glove:' +
+        (item.gloveColor || '#f4f6f8') +
+        '"><span></span></div>' +
+        '<div class="gear-copy"><strong>' +
+        escapeHtml(item.name) +
+        '</strong><span>' +
+        escapeHtml(item.perk) +
+        '</span></div>' +
+        '<div class="gear-action">' +
+        actionHtml +
+        '</div>' +
+        '</div>'
+      );
     }).join('');
-    const html = ''
-      + '<div class="panel panel--wide gear-panel">'
-      + '  <p class="panel-kicker">Boot room</p>'
-      + '  <h2 class="result-heading">Boots &amp; gloves</h2>'
-      + '  <p class="result-sub">You have <strong>' + profile.coins + ' coins</strong>. Gear is cosmetic plus a small coin bonus. No real-money purchases.</p>'
-      + '  <div class="gear-list">' + cards + '</div>'
-      + '  <p class="gear-current">Wearing: <strong>' + escapeHtml(gear.name) + '</strong> · ' + escapeHtml(gear.perk) + '</p>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="gear-back" data-autofocus>Back to the team sheet</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel panel--wide gear-panel">' +
+      '  <p class="panel-kicker">Boot room</p>' +
+      '  <h2 class="result-heading">Boots &amp; gloves</h2>' +
+      '  <p class="result-sub">You have <strong>' +
+      profile.coins +
+      ' coins</strong>. Gear is cosmetic plus a small coin bonus. No real-money purchases.</p>' +
+      '  <div class="gear-list">' +
+      cards +
+      '</div>' +
+      '  <p class="gear-current">Wearing: <strong>' +
+      escapeHtml(gear.name) +
+      '</strong> · ' +
+      escapeHtml(gear.perk) +
+      '</p>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="gear-back" data-autofocus>Back to the team sheet</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'gear' });
   }
 
   function showHowTo() {
     state.overlayReturn = 'title';
-    const html = ''
-      + '<div class="panel help-panel">'
-      + '  <p class="panel-kicker">How to play</p>'
-      + '  <h2 class="result-heading">Your matchday guide</h2>'
-      + '  <p class="result-sub">A best-of-five penalty shootout with questions, aiming, power-ups, coins, a cup run and an Arcade full of extra challenges.</p>'
-      + '  <div class="how-list">'
-      + '    <div class="how-item"><span class="how-num">1</span><p><strong>Build your team sheet.</strong> Pick <strong>Striker</strong>, <strong>Goalie</strong> or <strong>Alternate</strong> (roles swap each round). Choose one of ten stars or create your own player, pick a question mode and choose a stadium. In Alternate mode, tap the ST or GK squad chip to give the striker and goalie different heroes.</p></div>'
-      + '    <div class="how-item"><span class="how-num">2</span><p><strong>Answer the question.</strong> Tap one of three answers before the ten-second clock runs out. Keyboard players can use 1, 2, 3 or A, B, C.</p></div>'
-      + '    <div class="how-item"><span class="how-num">3</span><p><strong>Correct? Aim.</strong> Flick or tap a goal zone. Strikers choose left / centre / right and high / low. Goalies choose left / centre / right and up / stay. The gold trail shows your target; the aim clock lasts five seconds. No pick defaults to low or stay.</p></div>'
-      + '    <div class="how-item"><span class="how-num">4</span><p><strong>Watch the wall.</strong> Some striker rounds put a defender wall over the low zones. Shoot a corner, or use a <strong>Wall Breaker</strong> power-up to scatter them.</p></div>'
-      + '    <div class="how-item"><span class="how-num">5</span><p><strong>Grow your streak.</strong> Correct answers build a streak and earn coins. At streak 2, 4 and 5 you earn power-up cards: <strong>Slow-Mo</strong>, <strong>Magnet Ball</strong> or <strong>Wall Breaker</strong>. Hit the SCOUT zone or the +10 trick-shot target for bonus coins.</p></div>'
-      + '    <div class="how-item"><span class="how-num">6</span><p><strong>Spend coins on gear.</strong> Open <strong>Gear</strong> to buy boots and gloves. Win the <strong>Cup</strong> inside the Arcade (quarter-final, semi-final, final) to lift a trophy and unlock Golden Gear. Every match also earns hero XP.</p></div>'
-      + '    <div class="how-item"><span class="how-num">7</span><p><strong>Win best of five.</strong> Three or more correct answers wins a match. Wrong answers and timeouts skip the aim, but your character still kicks or dives and loses the round. The leaderboard ranks by correct answers, then spelling answers, then fastest total answer time.</p></div>'
-      + '    <div class="how-item"><span class="how-num">8</span><p><strong>Explore the Arcade.</strong> Open <strong>Arcade</strong> for the Cup, <strong>Daily Challenge</strong>, six-zone <strong>Trick Shots</strong>, local <strong>Friend Duel</strong>, five <strong>Rival Keepers</strong>, the <strong>Weekly League</strong>, <strong>Achievements</strong>, <strong>Style &amp; Emotes</strong> and the <strong>Two-Hero Squad</strong> builder.</p></div>'
-      + '    <div class="how-item"><span class="how-num">9</span><p><strong>Level up and show off.</strong> Hero XP unlocks levels; profile levels unlock celebrations. Achievements pay coins automatically. Daily streaks and the weekly league add bonus rewards. Open the full-time result to download or share a score card. The house icon on the HUD and menus goes home with a fresh reload.</p></div>'
-      + '  </div>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="howto-back" data-autofocus>Back to the team sheet</button>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel help-panel">' +
+      '  <p class="panel-kicker">How to play</p>' +
+      '  <h2 class="result-heading">Your matchday guide</h2>' +
+      '  <p class="result-sub">A best-of-five penalty shootout with questions, aiming, power-ups, coins, a cup run and an Arcade full of extra challenges.</p>' +
+      '  <div class="how-list">' +
+      '    <div class="how-item"><span class="how-num">1</span><p><strong>Build your team sheet.</strong> Pick <strong>Striker</strong>, <strong>Goalie</strong> or <strong>Alternate</strong> (roles swap each round). Choose one of ten stars or create your own player, pick a question mode and choose a stadium. In Alternate mode, tap the ST or GK squad chip to give the striker and goalie different heroes.</p></div>' +
+      '    <div class="how-item"><span class="how-num">2</span><p><strong>Answer the question.</strong> Tap one of three answers before the ten-second clock runs out. Keyboard players can use 1, 2, 3 or A, B, C.</p></div>' +
+      '    <div class="how-item"><span class="how-num">3</span><p><strong>Correct? Aim.</strong> Flick or tap a goal zone. Strikers choose left / centre / right and high / low. Goalies choose left / centre / right and up / stay. The gold trail shows your target; the aim clock lasts five seconds. No pick defaults to low or stay.</p></div>' +
+      '    <div class="how-item"><span class="how-num">4</span><p><strong>Watch the wall.</strong> Some striker rounds put a defender wall over the low zones. Shoot a corner, or use a <strong>Wall Breaker</strong> power-up to scatter them.</p></div>' +
+      '    <div class="how-item"><span class="how-num">5</span><p><strong>Grow your streak.</strong> Correct answers build a streak and earn coins. At streak 2, 4 and 5 you earn power-up cards: <strong>Slow-Mo</strong>, <strong>Magnet Ball</strong> or <strong>Wall Breaker</strong>. Hit the SCOUT zone or the +10 trick-shot target for bonus coins.</p></div>' +
+      '    <div class="how-item"><span class="how-num">6</span><p><strong>Spend coins on gear.</strong> Open <strong>Gear</strong> to buy boots and gloves. Win the <strong>Cup</strong> inside the Arcade (quarter-final, semi-final, final) to lift a trophy and unlock Golden Gear. Every match also earns hero XP.</p></div>' +
+      '    <div class="how-item"><span class="how-num">7</span><p><strong>Win best of five.</strong> Three or more correct answers wins a match. Wrong answers and timeouts skip the aim, but your character still kicks or dives and loses the round. The leaderboard ranks by correct answers, then spelling answers, then fastest total answer time.</p></div>' +
+      '    <div class="how-item"><span class="how-num">8</span><p><strong>Explore the Arcade.</strong> Open <strong>Arcade</strong> for the Cup, <strong>Daily Challenge</strong>, six-zone <strong>Trick Shots</strong>, local <strong>Friend Duel</strong>, five <strong>Rival Keepers</strong>, the <strong>Weekly League</strong>, <strong>Achievements</strong>, <strong>Style &amp; Emotes</strong> and the <strong>Two-Hero Squad</strong> builder.</p></div>' +
+      '    <div class="how-item"><span class="how-num">9</span><p><strong>Level up and show off.</strong> Hero XP unlocks levels; profile levels unlock celebrations. Achievements pay coins automatically. Daily streaks and the weekly league add bonus rewards. Open the full-time result to download or share a score card. The house icon on the HUD and menus goes home with a fresh reload.</p></div>' +
+      '  </div>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="howto-back" data-autofocus>Back to the team sheet</button>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'howto' });
   }
 
   function showOverlay(html, options) {
     const opts = options || {};
     overlayEl.innerHTML = html;
+    overlayEl.dataset.screen = opts.screen || '';
     overlayEl.classList.toggle('is-title', Boolean(opts.title));
     overlayEl.classList.remove('is-hidden');
     overlayEl.scrollTop = 0;
@@ -3456,6 +4257,7 @@
     overlayEl.classList.add('is-hidden');
     overlayEl.classList.remove('is-title');
     overlayEl.innerHTML = '';
+    delete overlayEl.dataset.screen;
     if (overlayHomeButton) {
       overlayHomeButton.classList.add('is-hidden');
     }
@@ -3469,16 +4271,33 @@
     const selected = state.playRole === roleId;
     let icon;
     if (roleId === 'striker') {
-      icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5l3.4 2.5-1.3 4h-4.2l-1.3-4L12 6.5z" fill="currentColor"/><path d="M8.5 12.2l-2 2.8M15.5 12.2l2 2.8M12 15.8v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      icon =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5l3.4 2.5-1.3 4h-4.2l-1.3-4L12 6.5z" fill="currentColor"/><path d="M8.5 12.2l-2 2.8M15.5 12.2l2 2.8M12 15.8v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
     } else if (roleId === 'goalie') {
-      icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V8.5a1.7 1.7 0 0 1 3.4 0V12M10.4 12V7.5a1.7 1.7 0 0 1 3.4 0V12M13.8 12V8.5a1.7 1.7 0 0 1 3.4 0V14c0 3.6-2.3 5.7-5.7 5.7h-.8c-1.8 0-3.2-1-4.1-2.5l-2-3.4a1.6 1.6 0 0 1 2.7-1.7L8 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      icon =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V8.5a1.7 1.7 0 0 1 3.4 0V12M10.4 12V7.5a1.7 1.7 0 0 1 3.4 0V12M13.8 12V8.5a1.7 1.7 0 0 1 3.4 0V14c0 3.6-2.3 5.7-5.7 5.7h-.8c-1.8 0-3.2-1-4.1-2.5l-2-3.4a1.6 1.6 0 0 1 2.7-1.7L8 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     } else {
-      icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12l-3-3M20 16H8l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      icon =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12l-3-3M20 16H8l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     }
-    return '<button class="role-option' + (selected ? ' is-selected' : '') + '" type="button" data-action="role" data-role="' + roleId + '" aria-pressed="' + selected + '">'
-      + '<span class="role-icon">' + icon + '</span>'
-      + '<span class="role-copy"><strong>' + role.label + '</strong><small>' + role.description + '</small></span>'
-      + '</button>';
+    return (
+      '<button class="role-option' +
+      (selected ? ' is-selected' : '') +
+      '" type="button" data-action="role" data-role="' +
+      roleId +
+      '" aria-pressed="' +
+      selected +
+      '">' +
+      '<span class="role-icon">' +
+      icon +
+      '</span>' +
+      '<span class="role-copy"><strong>' +
+      role.label +
+      '</strong><small>' +
+      role.description +
+      '</small></span>' +
+      '</button>'
+    );
   }
 
   function modeOptionHtml(modeId) {
@@ -3487,7 +4306,19 @@
       return '';
     }
     const selected = state.questionMode === modeId;
-    return '<button class="mode-option' + (selected ? ' is-selected' : '') + '" type="button" data-action="mode" data-mode="' + modeId + '" aria-pressed="' + selected + '" title="' + escapeHtml(mode.description) + '">' + escapeHtml(mode.label) + '</button>';
+    return (
+      '<button class="mode-option' +
+      (selected ? ' is-selected' : '') +
+      '" type="button" data-action="mode" data-mode="' +
+      modeId +
+      '" aria-pressed="' +
+      selected +
+      '" title="' +
+      escapeHtml(mode.description) +
+      '">' +
+      escapeHtml(mode.label) +
+      '</button>'
+    );
   }
 
   function venueOptionHtml(venueId) {
@@ -3496,7 +4327,19 @@
       return '';
     }
     const selected = state.venueId === venueId;
-    return '<button class="venue-option' + (selected ? ' is-selected' : '') + '" type="button" data-action="venue" data-venue="' + venueId + '" aria-pressed="' + selected + '" title="' + escapeHtml(venue.description + ' ' + venue.quirk + '.') + '">' + escapeHtml(venue.short) + '</button>';
+    return (
+      '<button class="venue-option' +
+      (selected ? ' is-selected' : '') +
+      '" type="button" data-action="venue" data-venue="' +
+      venueId +
+      '" aria-pressed="' +
+      selected +
+      '" title="' +
+      escapeHtml(venue.description + ' ' + venue.quirk + '.') +
+      '">' +
+      escapeHtml(venue.short) +
+      '</button>'
+    );
   }
 
   function squadRowHtml() {
@@ -3505,85 +4348,181 @@
     }
     const striker = squadCharacter('striker');
     const goalie = squadCharacter('goalie');
-    return '<div class="squad-row" role="group" aria-label="Choose your alternate-role squad">'
-      + '<span class="squad-row-label">Squad</span>'
-      + '<button class="squad-chip' + (state.squadSlot === 'striker' ? ' is-selected' : '') + '" type="button" data-action="squad-slot" data-slot="striker" aria-pressed="' + (state.squadSlot === 'striker') + '"><span class="squad-dot" style="background:' + striker.kit + '"></span><strong>ST</strong> ' + escapeHtml(striker.shortName) + '</button>'
-      + '<button class="squad-chip' + (state.squadSlot === 'goalie' ? ' is-selected' : '') + '" type="button" data-action="squad-slot" data-slot="goalie" aria-pressed="' + (state.squadSlot === 'goalie') + '"><span class="squad-dot" style="background:' + goalie.kit + '"></span><strong>GK</strong> ' + escapeHtml(goalie.shortName) + '</button>'
-      + '</div>';
+    return (
+      '<div class="squad-row" role="group" aria-label="Choose your alternate-role squad">' +
+      '<span class="squad-row-label">Squad</span>' +
+      '<button class="squad-chip' +
+      (state.squadSlot === 'striker' ? ' is-selected' : '') +
+      '" type="button" data-action="squad-slot" data-slot="striker" aria-pressed="' +
+      (state.squadSlot === 'striker') +
+      '"><span class="squad-dot" style="background:' +
+      striker.kit +
+      '"></span><strong>ST</strong> ' +
+      escapeHtml(striker.shortName) +
+      '</button>' +
+      '<button class="squad-chip' +
+      (state.squadSlot === 'goalie' ? ' is-selected' : '') +
+      '" type="button" data-action="squad-slot" data-slot="goalie" aria-pressed="' +
+      (state.squadSlot === 'goalie') +
+      '"><span class="squad-dot" style="background:' +
+      goalie.kit +
+      '"></span><strong>GK</strong> ' +
+      escapeHtml(goalie.shortName) +
+      '</button>' +
+      '</div>'
+    );
   }
 
   function characterCardHtml(character) {
     const selected = state.character.id === character.id;
     const roleCode = character.roleLabel === 'Goalkeeper' ? 'GK' : character.roleLabel === 'Midfielder' ? 'MID' : 'ST';
-    return '<button class="character-card' + (selected ? ' is-selected' : '') + '" type="button" data-action="character" data-character="' + character.id + '" aria-pressed="' + selected + '" aria-label="Choose ' + escapeHtml(character.name) + ', ' + escapeHtml(character.country) + ', ' + roleCode + '">'
-      + '<canvas class="character-avatar" width="56" height="56" aria-hidden="true"></canvas>'
-      + '<span class="character-name">' + escapeHtml(character.shortName) + '</span>'
-      + '<span class="character-code">' + escapeHtml(character.code) + ' · #' + character.number + ' · ' + roleCode + '</span>'
-      + '<span class="character-trait">' + escapeHtml(character.trait) + '</span>'
-      + '<span class="character-level">LV ' + heroLevelFor(character.id) + '</span>'
-      + '</button>';
+    return (
+      '<button class="character-card' +
+      (selected ? ' is-selected' : '') +
+      '" type="button" data-action="character" data-character="' +
+      character.id +
+      '" aria-pressed="' +
+      selected +
+      '" aria-label="Choose ' +
+      escapeHtml(character.name) +
+      ', ' +
+      escapeHtml(character.country) +
+      ', ' +
+      roleCode +
+      '">' +
+      '<canvas class="character-avatar" width="56" height="56" aria-hidden="true"></canvas>' +
+      '<span class="character-name">' +
+      escapeHtml(character.shortName) +
+      '</span>' +
+      '<span class="character-code">' +
+      escapeHtml(character.code) +
+      ' · #' +
+      character.number +
+      ' · ' +
+      roleCode +
+      '</span>' +
+      '<span class="character-trait">' +
+      escapeHtml(character.trait) +
+      '</span>' +
+      '<span class="character-level">LV ' +
+      heroLevelFor(character.id) +
+      '</span>' +
+      '</button>'
+    );
   }
 
   function createPlayerCardHtml() {
     const hasCustom = Boolean(profile.custom);
-    return '<button class="character-card character-card--create" type="button" data-action="create-player" aria-label="' + (hasCustom ? 'Edit your player' : 'Create your player') + '">'
-      + '<span class="create-avatar" aria-hidden="true">+</span>'
-      + '<span class="character-name">' + (hasCustom ? 'Edit' : 'Create') + '</span>'
-      + '<span class="character-code">Your player</span>'
-      + '<span class="character-trait">' + (hasCustom ? 'Tweak your kit' : 'Build a hero') + '</span>'
-      + '</button>';
+    return (
+      '<button class="character-card character-card--create" type="button" data-action="create-player" aria-label="' +
+      (hasCustom ? 'Edit your player' : 'Create your player') +
+      '">' +
+      '<span class="create-avatar" aria-hidden="true">+</span>' +
+      '<span class="character-name">' +
+      (hasCustom ? 'Edit' : 'Create') +
+      '</span>' +
+      '<span class="character-code">Your player</span>' +
+      '<span class="character-trait">' +
+      (hasCustom ? 'Tweak your kit' : 'Build a hero') +
+      '</span>' +
+      '</button>'
+    );
   }
 
   function titleHtml() {
     const playRole = PLAY_ROLES[state.playRole] || PLAY_ROLES.striker;
     const gear = equippedGear();
     const soundLabel = Sound.isMuted() ? 'Sound off' : 'Sound on';
-    const startLabel = state.playRole === 'alternate'
-      ? 'Play alternate roles · ' + squadCharacter('striker').shortName + ' + ' + squadCharacter('goalie').shortName
-      : playRole.startLabel + ' with ' + squadCharacter(state.playRole).shortName;
-    return ''
-      + '<div class="title-panel">'
-      + '  <div class="title-top">'
-      + '    <p class="title-kicker">Football School</p>'
-      + '    <h1 class="logo"><span class="logo-penalty">PENALTY</span><span class="logo-heroes">HEROES</span></h1>'
-      + '    <p class="title-lede">Read the question, beat the clock, then flick to aim. Choose a hero, a side and a question mode.</p>'
-      + '    <div class="title-badges">'
-      + '      <span class="title-badge">Coins ' + profile.coins + '</span>'
-      + '      <span class="title-badge">Trophies ' + profile.trophies + '</span>'
-      + '      <span class="title-badge">Best streak ' + profile.bestStreak + '</span>'
-      + '    </div>'
-      + '  </div>'
-      + '  <div class="title-dock">'
-      + '    <div class="role-switch role-switch--three" role="group" aria-label="Choose your role">' + roleOptionHtml('striker') + roleOptionHtml('goalie') + roleOptionHtml('alternate') + '</div>'
-      + squadRowHtml()
-      + '    <div class="mode-row">'
-      + '      <span class="mode-label">Questions</span>'
-      + '      <div class="mode-switch" role="group" aria-label="Choose question mode">' + modeOptionHtml('both') + modeOptionHtml('math') + modeOptionHtml('spelling') + '</div>'
-      + '    </div>'
-      + '    <div class="mode-row venue-row">'
-      + '      <span class="mode-label">Stadium</span>'
-      + '      <div class="mode-switch venue-switch" role="group" aria-label="Choose a stadium">' + VENUES.map(function (venue) { return venueOptionHtml(venue.id); }).join('') + '</div>'
-      + '    </div>'
-      + '    <div class="character-strip" role="group" aria-label="Choose your hero">' + createPlayerCardHtml() + allCharacters().map(characterCardHtml).join('') + '</div>'
-      + '    <div class="title-toolbar">'
-      + '      <label class="name-box" for="player-name"><span>Your name</span><input id="player-name" class="name-input" type="text" value="' + escapeHtml(state.playerName) + '" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="e.g. Sam the Striker"></label>'
-      + '      <button class="sound-chip' + (Sound.isMuted() ? ' is-muted' : '') + '" type="button" data-action="toggle-sound" aria-pressed="' + (!Sound.isMuted()) + '">' + soundLabel + '</button>'
-      + '    </div>'
-      + '    <div class="title-actions">'
-      + '      <button class="btn btn-primary btn-start" type="button" data-action="start">'
-      + '        ' + escapeHtml(startLabel)
-      + '        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      + '      </button>'
-      + '      <div class="title-secondary title-secondary--four">'
-      + '        <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>'
-      + '        <button class="btn btn-secondary btn-compact" type="button" data-action="gear">Gear</button>'
-      + '        <button class="btn btn-ghost btn-compact" type="button" data-action="leaderboard">Board</button>'
-      + '        <button class="btn btn-ghost btn-compact" type="button" data-action="howto">Help</button>'
-      + '      </div>'
-      + '    </div>'
-      + '    <p class="tiny-print">' + (state.playRole === 'alternate' ? 'ST ' + escapeHtml(squadCharacter('striker').shortName) + ' · GK ' + escapeHtml(squadCharacter('goalie').shortName) + ' · ' : '') + escapeHtml(gear.name) + ' · ' + escapeHtml(state.venue.quirk) + ' · scroll for all heroes</p>'
-      + '  </div>'
-      + '</div>';
+    const startLabel =
+      state.playRole === 'alternate'
+        ? 'Play alternate roles · ' + squadCharacter('striker').shortName + ' + ' + squadCharacter('goalie').shortName
+        : playRole.startLabel + ' with ' + squadCharacter(state.playRole).shortName;
+    return (
+      '' +
+      '<div class="title-panel">' +
+      '  <div class="title-top">' +
+      '    <p class="title-kicker">Football School</p>' +
+      '    <h1 class="logo"><span class="logo-penalty">PENALTY</span><span class="logo-heroes">HEROES</span></h1>' +
+      '    <p class="title-lede">Read the question, beat the clock, then flick to aim. Choose a hero, a side and a question mode.</p>' +
+      '    <div class="title-badges">' +
+      '      <span class="title-badge">Coins ' +
+      profile.coins +
+      '</span>' +
+      '      <span class="title-badge">Trophies ' +
+      profile.trophies +
+      '</span>' +
+      '      <span class="title-badge">Best streak ' +
+      profile.bestStreak +
+      '</span>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="title-dock">' +
+      '    <div class="role-switch role-switch--three" role="group" aria-label="Choose your role">' +
+      roleOptionHtml('striker') +
+      roleOptionHtml('goalie') +
+      roleOptionHtml('alternate') +
+      '</div>' +
+      squadRowHtml() +
+      '    <div class="mode-row">' +
+      '      <span class="mode-label">Questions</span>' +
+      '      <div class="mode-switch" role="group" aria-label="Choose question mode">' +
+      modeOptionHtml('both') +
+      modeOptionHtml('math') +
+      modeOptionHtml('spelling') +
+      '</div>' +
+      '    </div>' +
+      '    <div class="mode-row venue-row">' +
+      '      <span class="mode-label">Stadium</span>' +
+      '      <div class="mode-switch venue-switch" role="group" aria-label="Choose a stadium">' +
+      VENUES.map(function (venue) {
+        return venueOptionHtml(venue.id);
+      }).join('') +
+      '</div>' +
+      '    </div>' +
+      '    <div class="character-strip" role="group" aria-label="Choose your hero">' +
+      createPlayerCardHtml() +
+      allCharacters().map(characterCardHtml).join('') +
+      '</div>' +
+      '    <div class="title-toolbar">' +
+      '      <label class="name-box" for="player-name"><span>Your name</span><input id="player-name" class="name-input" type="text" value="' +
+      escapeHtml(state.playerName) +
+      '" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="e.g. Sam the Striker"></label>' +
+      '      <button class="sound-chip' +
+      (Sound.isMuted() ? ' is-muted' : '') +
+      '" type="button" data-action="toggle-sound" aria-pressed="' +
+      !Sound.isMuted() +
+      '">' +
+      soundLabel +
+      '</button>' +
+      '    </div>' +
+      '    <div class="title-actions">' +
+      '      <button class="btn btn-primary btn-start" type="button" data-action="start">' +
+      '        ' +
+      escapeHtml(startLabel) +
+      '        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '      </button>' +
+      '      <div class="title-secondary title-secondary--four">' +
+      '        <button class="btn btn-secondary btn-compact" type="button" data-action="arcade">Arcade</button>' +
+      '        <button class="btn btn-secondary btn-compact" type="button" data-action="gear">Gear</button>' +
+      '        <button class="btn btn-ghost btn-compact" type="button" data-action="leaderboard">Board</button>' +
+      '        <button class="btn btn-ghost btn-compact" type="button" data-action="howto">Help</button>' +
+      '      </div>' +
+      '    </div>' +
+      '    <p class="tiny-print">' +
+      (state.playRole === 'alternate'
+        ? 'ST ' +
+          escapeHtml(squadCharacter('striker').shortName) +
+          ' · GK ' +
+          escapeHtml(squadCharacter('goalie').shortName) +
+          ' · '
+        : '') +
+      escapeHtml(gear.name) +
+      ' · ' +
+      escapeHtml(state.venue.quirk) +
+      ' · scroll for all heroes</p>' +
+      '  </div>' +
+      '</div>'
+    );
   }
 
   function renderTitleAvatars() {
@@ -3715,7 +4654,9 @@
     hideCommentary();
     hideCelebration();
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (error) {}
+      try {
+        window.speechSynthesis.cancel();
+      } catch (error) {}
     }
     hideBanner();
     hideOverlay();
@@ -3727,11 +4668,15 @@
         Sound.startMusic('title');
       }
     }
-    showOverlay(titleHtml(), { title: true });
+    showOverlay(titleHtml(), { title: true, screen: 'title' });
     renderTitleAvatars();
     updateSoundUi();
     const selectedCard = overlayEl.querySelector('.character-card.is-selected');
-    if (selectedCard && selectedCard.parentElement && selectedCard.parentElement.classList.contains('character-strip')) {
+    if (
+      selectedCard &&
+      selectedCard.parentElement &&
+      selectedCard.parentElement.classList.contains('character-strip')
+    ) {
       window.requestAnimationFrame(function () {
         try {
           const strip = selectedCard.parentElement;
@@ -3787,21 +4732,24 @@
 
   function renderPauseOverlay() {
     state.overlayReturn = 'pause';
-    const html = ''
-      + '<div class="panel">'
-      + '  <p class="panel-kicker">Paused</p>'
-      + '  <h2 class="result-heading">Take a breath</h2>'
-      + '  <p class="result-sub">The clock is stopped. ' + escapeHtml(state.character.name) + ' is ready when you are.</p>'
-      + '  <div class="actions">'
-      + '    <button class="btn btn-primary" type="button" data-action="resume" data-autofocus>Keep playing</button>'
-      + '    <div class="actions-row actions-row--three">'
-      + '      <button class="btn btn-secondary btn-compact" type="button" data-action="pause-restart">Restart</button>'
-      + '      <button class="btn btn-secondary btn-compact" type="button" data-action="toggle-sound">Sound</button>'
-      + '      <button class="btn btn-ghost btn-compact" type="button" data-action="title">Quit</button>'
-      + '    </div>'
-      + '  </div>'
-      + '</div>';
-    showOverlay(html, { title: false });
+    const html =
+      '' +
+      '<div class="panel">' +
+      '  <p class="panel-kicker">Paused</p>' +
+      '  <h2 class="result-heading">Take a breath</h2>' +
+      '  <p class="result-sub">The clock is stopped. ' +
+      escapeHtml(state.character.name) +
+      ' is ready when you are.</p>' +
+      '  <div class="actions">' +
+      '    <button class="btn btn-primary" type="button" data-action="resume" data-autofocus>Keep playing</button>' +
+      '    <div class="actions-row actions-row--three">' +
+      '      <button class="btn btn-secondary btn-compact" type="button" data-action="pause-restart">Restart</button>' +
+      '      <button class="btn btn-secondary btn-compact" type="button" data-action="toggle-sound">Sound</button>' +
+      '      <button class="btn btn-ghost btn-compact" type="button" data-action="title">Quit</button>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>';
+    showOverlay(html, { title: false, screen: 'pause' });
   }
 
   function handleAction(action, target) {
@@ -3864,7 +4812,9 @@
       }
     } else if (action === 'rival-next') {
       if (state.rivalResult) {
-        const index = RIVALS.findIndex(function (rival) { return rival.id === state.rivalResult.id; });
+        const index = RIVALS.findIndex(function (rival) {
+          return rival.id === state.rivalResult.id;
+        });
         if (RIVALS[index + 1]) {
           startRival(RIVALS[index + 1].id);
         }
@@ -3874,7 +4824,9 @@
     } else if (action === 'share-result') {
       shareResult();
     } else if (action === 'celebration' && target) {
-      const item = CELEBRATIONS.find(function (celebration) { return celebration.id === target.dataset.celebration; });
+      const item = CELEBRATIONS.find(function (celebration) {
+        return celebration.id === target.dataset.celebration;
+      });
       if (item && celebrationUnlocked(item)) {
         profile.celebration = item.id;
         state.celebration = item.id;
@@ -3918,7 +4870,9 @@
       if (!state.commentary) {
         hideCommentary();
         if (window.speechSynthesis) {
-          try { window.speechSynthesis.cancel(); } catch (error) {}
+          try {
+            window.speechSynthesis.cancel();
+          } catch (error) {}
         }
       }
       showArcade();
@@ -4232,7 +5186,7 @@
     if (state.mode !== 'match' || state.phase !== 'question' || state.paused) {
       return;
     }
-    const map = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 };
+    const map = { 1: 0, 2: 1, 3: 2, a: 0, b: 1, c: 2 };
     if (map[key] !== undefined) {
       event.preventDefault();
       chooseAnswer(map[key]);
@@ -4267,9 +5221,12 @@
     const questionVisible = !questionEl.classList.contains('is-hidden');
     const questionRect = questionVisible ? questionEl.getBoundingClientRect() : null;
     const top = hudRect ? hudRect.bottom + 10 : h * 0.05;
-    const bottomLimit = typeof bottomOverride === 'number'
-      ? Math.max(top + 120, bottomOverride)
-      : (questionRect ? questionRect.top - 4 : h * 0.94);
+    const bottomLimit =
+      typeof bottomOverride === 'number'
+        ? Math.max(top + 120, bottomOverride)
+        : questionRect
+          ? questionRect.top - 4
+          : h * 0.94;
     const fieldHeight = Math.max(150, bottomLimit - top);
     const goalWidth = Math.min(w * 0.84, fieldHeight * 1.55, 860);
     const goalHeight = goalWidth * 0.42;
@@ -4283,7 +5240,10 @@
     const goalBottom = goal.y + goal.h;
     const strikerFeetY = bottomLimit - 6;
     const strikerScale = clamp(fieldHeight / 300, 0.6, 1.35);
-    const spotY = Math.max(goalBottom + 26, strikerFeetY - Math.max(30 * strikerScale, (strikerFeetY - goalBottom) * 0.18));
+    const spotY = Math.max(
+      goalBottom + 26,
+      strikerFeetY - Math.max(30 * strikerScale, (strikerFeetY - goalBottom) * 0.18)
+    );
     const spotX = w * 0.5;
     return {
       w: w,
@@ -4407,7 +5367,7 @@
     }
   }
 
-  function poseForPlayer(isGoalie, now, layout) {
+  function poseForPlayer(isGoalie, now, _layout) {
     const outcome = state.outcome;
     if (state.phase !== 'resolve' && state.phase !== 'done') {
       return {
@@ -4416,7 +5376,10 @@
         t: 0
       };
     }
-    const elapsed = state.phase === 'done' ? RESOLVE_SECONDS + 0.4 : Math.max(0, (state.paused ? state.pausedAt : now) - state.resolveStart) / 1000;
+    const elapsed =
+      state.phase === 'done'
+        ? RESOLVE_SECONDS + 0.4
+        : Math.max(0, (state.paused ? state.pausedAt : now) - state.resolveStart) / 1000;
     let kickerPose;
     let keeperPose;
     if (elapsed < 0.45) {
@@ -4438,9 +5401,7 @@
       }
     } else {
       const keeperWon = state.role === 'goalie' ? outcome.success : !outcome.success;
-      keeperPose = keeperWon
-        ? { kind: 'celebrate' }
-        : { kind: 'dive', t: 1, dir: outcome.keeperDive || 1 };
+      keeperPose = keeperWon ? { kind: 'celebrate' } : { kind: 'dive', t: 1, dir: outcome.keeperDive || 1 };
     }
     return isGoalie ? keeperPose : kickerPose;
   }
@@ -4452,7 +5413,11 @@
       horizon: layout.goalBottom,
       venue: state.venue,
       time: now / 1000,
-      mood: titleMode ? 0.4 : state.phase === 'resolve' && state.impactDone ? 1 : clamp(0.5 + state.streak * 0.1, 0.5, 0.9),
+      mood: titleMode
+        ? 0.4
+        : state.phase === 'resolve' && state.impactDone
+          ? 1
+          : clamp(0.5 + state.streak * 0.1, 0.5, 0.9),
       crowdColors: [state.character.kit, state.character.accent, '#f4f6f8'],
       seed: state.character.id
     });
@@ -4482,12 +5447,20 @@
     const centre = layout.goal.x + layout.goal.w / 2;
     const feet = layout.goalBottom + layout.goal.h * 0.06;
     characters.forEach(function (character, index) {
-      Art.drawPlayer(ctx, character, centre + (index - 1) * spacing, feet, scale, { kind: 'idle', phase: index * 1.3 }, {
-        time: now / 1000,
-        view: 'back',
-        goalie: false,
-        expression: 'calm'
-      });
+      Art.drawPlayer(
+        ctx,
+        character,
+        centre + (index - 1) * spacing,
+        feet,
+        scale,
+        { kind: 'idle', phase: index * 1.3 },
+        {
+          time: now / 1000,
+          view: 'back',
+          goalie: false,
+          expression: 'calm'
+        }
+      );
     });
   }
 
@@ -4509,14 +5482,17 @@
       time: now / 1000,
       view: 'front',
       goalie: true,
-      expression: goalieWon ? 'happy' : (outcome && state.impactDone ? 'sad' : 'calm')
+      expression: goalieWon ? 'happy' : outcome && state.impactDone ? 'sad' : 'calm'
     });
 
     drawWall(layout, now);
 
-    const elapsed = state.phase === 'resolve' || state.phase === 'done'
-      ? (state.phase === 'done' ? RESOLVE_SECONDS : Math.max(0, (state.paused ? state.pausedAt : now) - state.resolveStart) / 1000)
-      : 0;
+    const elapsed =
+      state.phase === 'resolve' || state.phase === 'done'
+        ? state.phase === 'done'
+          ? RESOLVE_SECONDS
+          : Math.max(0, (state.paused ? state.pausedAt : now) - state.resolveStart) / 1000
+        : 0;
     const ball = ballPositionFor(elapsed, layout);
     if (elapsed > 0.18 && elapsed < IMPACT_SECONDS + 0.5 && ball.alpha > 0.1) {
       for (let i = 1; i <= 3; i += 1) {
@@ -4525,7 +5501,13 @@
       }
     }
     if (ball.alpha > 0.02) {
-      Art.drawShadow(ctx, layout.spot.x, layout.spot.y + layout.ballStartRadius * 0.6, layout.ballStartRadius * 1.4, 0.25);
+      Art.drawShadow(
+        ctx,
+        layout.spot.x,
+        layout.spot.y + layout.ballStartRadius * 0.6,
+        layout.ballStartRadius * 1.4,
+        0.25
+      );
       Art.drawBall(ctx, ball.x, ball.y, ball.r, ball.rot, { alpha: ball.alpha });
     }
 
@@ -4533,7 +5515,7 @@
       time: now / 1000,
       view: 'back',
       goalie: false,
-      expression: strikerWon ? 'happy' : (outcome && state.impactDone ? 'sad' : 'calm')
+      expression: strikerWon ? 'happy' : outcome && state.impactDone ? 'sad' : 'calm'
     });
 
     Art.drawConfetti(ctx, state.particles);
@@ -4562,20 +5544,36 @@
     const titlePlayer = playerCharacter();
     const goalieChar = state.role === 'goalie' ? titlePlayer : activeOpponent(state.character);
     Art.drawGoal(ctx, layout.goal, { time: now / 1000, ripple: null });
-    Art.drawPlayer(ctx, goalieChar, layout.goalie.x, layout.goalie.y, layout.goalie.scale, { kind: 'ready', phase: 0.4 }, {
-      time: now / 1000,
-      view: 'front',
-      goalie: true,
-      expression: 'calm'
-    });
+    Art.drawPlayer(
+      ctx,
+      goalieChar,
+      layout.goalie.x,
+      layout.goalie.y,
+      layout.goalie.scale,
+      { kind: 'ready', phase: 0.4 },
+      {
+        time: now / 1000,
+        view: 'front',
+        goalie: true,
+        expression: 'calm'
+      }
+    );
 
     if (state.role === 'striker' && layout.fieldHeight > 260) {
-      Art.drawPlayer(ctx, titlePlayer, layout.striker.x, layout.striker.y, layout.striker.scale, { kind: 'idle', phase: 1.4 }, {
-        time: now / 1000,
-        view: 'back',
-        goalie: false,
-        expression: 'calm'
-      });
+      Art.drawPlayer(
+        ctx,
+        titlePlayer,
+        layout.striker.x,
+        layout.striker.y,
+        layout.striker.scale,
+        { kind: 'idle', phase: 1.4 },
+        {
+          time: now / 1000,
+          view: 'back',
+          goalie: false,
+          expression: 'calm'
+        }
+      );
     }
     Art.drawBall(ctx, layout.spot.x, layout.spot.y, layout.ballStartRadius, now / 500, {});
   }
@@ -4657,6 +5655,320 @@
       window.requestAnimationFrame(loop);
     });
     window.setTimeout(flushQueuedScores, 1400);
+  }
+
+  function testSnapshot() {
+    return {
+      mode: state.mode,
+      phase: state.phase,
+      screen: overlayEl.dataset.screen || '',
+      playRole: state.playRole,
+      role: state.role,
+      questionMode: state.questionMode,
+      venueId: state.venueId,
+      character: state.character ? state.character.id : '',
+      playerName: state.playerName,
+      roundIndex: state.roundIndex,
+      correct: state.correct,
+      streak: state.streak,
+      bestStreakRun: state.bestStreakRun,
+      totalMs: Math.round(state.totalMs),
+      matchCoins: state.matchCoins,
+      coins: profile.coins,
+      trophies: profile.trophies,
+      dailyStreak: profile.dailyStreak,
+      achievements: profile.achievements.slice(),
+      profileLevel: profileLevel(),
+      squad: profile.squad ? { striker: profile.squad.striker, goalie: profile.squad.goalie } : null,
+      cup: state.cup ? Object.assign({}, state.cup) : null,
+      daily: state.daily ? Object.assign({}, state.daily) : null,
+      duel: state.duel
+        ? {
+            active: state.duel.active,
+            turn: state.duel.turn,
+            complete: state.duel.complete,
+            names: state.duel.names.slice(),
+            heroes: state.duel.heroes.slice(),
+            results: state.duel.results.map(function (result) {
+              return Object.assign({}, result);
+            })
+          }
+        : null,
+      rivalId: state.rivalId,
+      rivalResult: state.rivalResult ? Object.assign({}, state.rivalResult) : null,
+      trickMode: state.trickMode,
+      trickShots: state.trickShots,
+      trickHits: state.trickHits,
+      trickBest: profile.trickBest,
+      questionVisible: !questionEl.classList.contains('is-hidden'),
+      aimVisible: !aimEl.classList.contains('is-hidden'),
+      overlayVisible: !overlayEl.classList.contains('is-hidden'),
+      overlayHomeVisible: Boolean(overlayHomeButton && !overlayHomeButton.classList.contains('is-hidden')),
+      hudVisible: !hudEl.classList.contains('is-hidden'),
+      shareCardLength: state.shareCardData.length
+    };
+  }
+
+  function debugSetProfile(patch) {
+    const data = patch || {};
+    [
+      'coins',
+      'trophies',
+      'bestStreak',
+      'cupWins',
+      'dailyStreak',
+      'lastDailyDate',
+      'trickBest',
+      'duelWins',
+      'weeklyBonusWeek'
+    ].forEach(function (key) {
+      if (data[key] !== undefined) {
+        profile[key] = data[key];
+      }
+    });
+    if (data.stats) {
+      Object.assign(profile.stats, data.stats);
+    }
+    if (Array.isArray(data.achievements)) {
+      profile.achievements = data.achievements.slice();
+    }
+    if (data.heroXp) {
+      Object.assign(profile.heroXp, data.heroXp);
+    }
+    if (data.squad) {
+      profile.squad = { striker: data.squad.striker, goalie: data.squad.goalie };
+    }
+    if (Array.isArray(data.rivalsBeaten)) {
+      profile.rivalsBeaten = data.rivalsBeaten.slice();
+    }
+    if (Array.isArray(data.dailyHistory)) {
+      profile.dailyHistory = data.dailyHistory.slice();
+    }
+    saveProfile();
+    return testSnapshot();
+  }
+
+  function debugAnswer(correct) {
+    if (state.mode !== 'match' || state.phase !== 'question' || !state.round) {
+      return false;
+    }
+    const index =
+      correct === false ? (state.round.correctIndex + 1) % state.round.choices.length : state.round.correctIndex;
+    chooseAnswer(index);
+    return true;
+  }
+
+  function debugResolveAim(zoneId) {
+    if (state.mode !== 'match' || state.phase !== 'aim') {
+      return false;
+    }
+    const zone = AIM_ZONE_BY_ID[zoneId]
+      ? zoneId
+      : state.trickTarget || state.scoutZone || state.bonusTarget || 'center-high';
+    resolveAim(zone);
+    return true;
+  }
+
+  function debugOpenScreen(name) {
+    const screens = {
+      title: showTitle,
+      arcade: showArcade,
+      daily: showDailyPanel,
+      achievements: showAchievements,
+      style: showStyle,
+      rivals: showRivals,
+      league: showLeague,
+      squad: showSquadBuilder,
+      gear: showGearShop,
+      howto: showHowTo,
+      creator: showCreator,
+      leaderboard: function () {
+        showLeaderboard('all');
+      },
+      'duel-setup': showDuelSetup
+    };
+    const screen = screens[name];
+    if (!screen) {
+      return false;
+    }
+    screen();
+    return true;
+  }
+
+  function debugShowResult(correct) {
+    const score = Math.max(0, Math.min(5, Number.isFinite(correct) ? correct : 5));
+    if (state.mode !== 'match') {
+      startMatch();
+    }
+    if (state.mode !== 'match') {
+      return false;
+    }
+    const spelling = Math.min(score, 3);
+    state.correct = score;
+    state.spellingCorrect = spelling;
+    state.spellingTotal = 3;
+    state.mathCorrect = score - spelling;
+    state.mathTotal = 2;
+    state.roundResults = state.rounds.slice(0, 5).map(function (round, index) {
+      return { correct: index < score, type: round.type, elapsed: 1500 };
+    });
+    while (state.roundResults.length < 5) {
+      state.roundResults.push({ correct: false, type: 'spelling', elapsed: 1500 });
+    }
+    state.roundIndex = 4;
+    state.totalMs = 9000;
+    state.bestStreakRun = score;
+    state.matchCoins = score * 10;
+    state.streak = score;
+    bumpStat(state.role === 'striker' ? 'goals' : 'saves', score);
+    state.outcome = buildOutcome(score >= 3, 'answer', 'center-high');
+    finishMatch();
+    return true;
+  }
+
+  function debugShowTrickResult(hits) {
+    const score = Math.max(0, Math.min(5, Number.isFinite(hits) ? hits : 5));
+    if (!state.trickMode) {
+      startTrickShots();
+    }
+    state.trickShots = 5;
+    state.trickHits = score;
+    state.correct = score;
+    state.matchCoins = score * 10;
+    state.roundResults = Array.from({ length: 5 }, function (_, index) {
+      return { correct: index < score, type: 'trick', elapsed: 0 };
+    });
+    state.outcome = buildOutcome(score === 5, 'answer', state.trickTarget || 'center-high');
+    finishTrickShots();
+    return true;
+  }
+
+  function debugShowDuelHandoff(names) {
+    state.duel = {
+      active: true,
+      turn: 1,
+      names: names || ['Player 1', 'Player 2'],
+      heroes: [squadCharacter('striker').id, opponentFor(squadCharacter('striker')).id],
+      role: 'striker',
+      results: [
+        {
+          name: (names || ['Player 1'])[0],
+          hero: squadCharacter('striker').id,
+          correct: 4,
+          totalMs: 7000,
+          bestStreak: 4
+        }
+      ],
+      complete: false
+    };
+    showDuelHandoff(state.duel.results[0]);
+    return true;
+  }
+
+  function debugShowDuelFinal(names, correctA, correctB) {
+    const labels = names || ['Player 1', 'Player 2'];
+    state.duel = {
+      active: true,
+      turn: 1,
+      names: labels,
+      heroes: [squadCharacter('striker').id, opponentFor(squadCharacter('striker')).id],
+      role: 'striker',
+      results: [
+        {
+          name: labels[0],
+          hero: squadCharacter('striker').id,
+          correct: correctA === undefined ? 4 : correctA,
+          totalMs: 7000,
+          bestStreak: 4
+        },
+        {
+          name: labels[1],
+          hero: opponentFor(squadCharacter('striker')).id,
+          correct: correctB === undefined ? 3 : correctB,
+          totalMs: 8000,
+          bestStreak: 3
+        }
+      ],
+      complete: true
+    };
+    showDuelFinal();
+    return true;
+  }
+
+  function debugGetRound() {
+    if (!state.round) {
+      return null;
+    }
+    return {
+      type: state.round.type,
+      prompt: state.round.prompt,
+      choices: state.round.choices.slice(),
+      answer: state.round.answer,
+      correctIndex: state.round.correctIndex
+    };
+  }
+
+  if (new URLSearchParams(window.location.search).has('debug')) {
+    window.__penaltyHeroes = {
+      state: state,
+      profile: profile,
+      data: Data,
+      questions: Questions,
+      snapshot: testSnapshot,
+      answer: debugAnswer,
+      answerCorrect: function () {
+        return debugAnswer(true);
+      },
+      answerWrong: function () {
+        return debugAnswer(false);
+      },
+      resolveAim: debugResolveAim,
+      getRound: debugGetRound,
+      openScreen: debugOpenScreen,
+      showResult: debugShowResult,
+      showTrickResult: debugShowTrickResult,
+      showDuelHandoff: debugShowDuelHandoff,
+      showDuelFinal: debugShowDuelFinal,
+      setProfile: debugSetProfile,
+      saveProfile: saveProfile,
+      showTitle: showTitle,
+      showArcade: showArcade,
+      showDailyPanel: showDailyPanel,
+      showAchievements: showAchievements,
+      showStyle: showStyle,
+      showRivals: showRivals,
+      showSquadBuilder: showSquadBuilder,
+      showLeague: showLeague,
+      showGearShop: showGearShop,
+      showHowTo: showHowTo,
+      showCreator: showCreator,
+      showLeaderboard: showLeaderboard,
+      showDuelSetup: showDuelSetup,
+      showDuelHandoffNow: showDuelHandoff,
+      showDuelFinalNow: showDuelFinal,
+      startMatch: startMatch,
+      startCup: startCup,
+      startDaily: startDaily,
+      startTrickShots: startTrickShots,
+      startRival: startRival,
+      startDuel: startDuel,
+      finishMatch: finishMatch,
+      finishTrickShots: finishTrickShots,
+      buildShareCard: buildShareCard,
+      shareResult: shareResult,
+      downloadShareCard: downloadShareCard,
+      reloadHome: reloadHome,
+      todayKey: todayKey,
+      currentWeekKey: currentWeekKey,
+      profileLevel: profileLevel,
+      characterById: characterById,
+      allCharacters: allCharacters,
+      applyState: function (patch) {
+        Object.assign(state, patch || {});
+        updateHud();
+        return testSnapshot();
+      }
+    };
   }
 
   boot();

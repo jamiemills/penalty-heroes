@@ -19,6 +19,7 @@ const MIME = {
 const DEFAULT_DENY = new Set([
   'server',
   'test',
+  'data',
   'node_modules',
   '.agents',
   '.git',
@@ -41,9 +42,10 @@ function resolvePath(root, urlPath, deny) {
   if (normalized.startsWith('..') || path.isAbsolute(normalized)) {
     return null;
   }
+  const denied = deny || DEFAULT_DENY;
   const segments = normalized.split(path.sep);
   for (const segment of segments) {
-    if (segment.startsWith('.') || deny.has(segment)) {
+    if (segment.startsWith('.') || denied.has(segment)) {
       return null;
     }
   }

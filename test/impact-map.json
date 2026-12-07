@@ -1,0 +1,19 @@
+{
+  "game.js": ["@smoke", "@screens", "@gameplay", "@modes", "@profile", "@responsive", "@a11y", "@resilience"],
+  "styles.css": ["@smoke", "@screens", "@responsive", "@visual", "@a11y"],
+  "index.html": ["@smoke", "@screens"],
+  "data.js": ["@smoke", "@screens", "@gameplay", "@modes"],
+  "questions.js": ["@gameplay"],
+  "art.js": ["@visual", "@smoke"],
+  "audio.js": ["@smoke", "@resilience"],
+  "server/*.js": ["@smoke", "@resilience"],
+  "assets/*": ["@screens"],
+  "e2e/*": ["@smoke", "@screens"],
+  "test/*": ["@smoke"],
+  "scripts/*": ["@smoke"],
+  "playwright.config.js": ["@smoke"],
+  "package.json": ["@smoke"],
+  "lefthook.yml": ["@smoke"],
+  "Makefile": ["@smoke"],
+  ".github/*": ["@smoke"]
+}

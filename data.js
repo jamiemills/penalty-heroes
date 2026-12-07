@@ -470,18 +470,95 @@
   ];
 
   const ACHIEVEMENTS = [
-    { id: 'first-goal', name: 'First Strike', description: 'Score your first goal.', metric: 'goals', target: 1, reward: 10 },
-    { id: 'safe-hands', name: 'Safe Hands', description: 'Make your first save.', metric: 'saves', target: 1, reward: 10 },
-    { id: 'perfect-five', name: 'Perfect Five', description: 'Get all five answers right.', metric: 'perfects', target: 1, reward: 40 },
-    { id: 'hot-streak', name: 'On Fire', description: 'Build a five-answer streak.', metric: 'bestStreak', target: 5, reward: 30 },
+    {
+      id: 'first-goal',
+      name: 'First Strike',
+      description: 'Score your first goal.',
+      metric: 'goals',
+      target: 1,
+      reward: 10
+    },
+    {
+      id: 'safe-hands',
+      name: 'Safe Hands',
+      description: 'Make your first save.',
+      metric: 'saves',
+      target: 1,
+      reward: 10
+    },
+    {
+      id: 'perfect-five',
+      name: 'Perfect Five',
+      description: 'Get all five answers right.',
+      metric: 'perfects',
+      target: 1,
+      reward: 40
+    },
+    {
+      id: 'hot-streak',
+      name: 'On Fire',
+      description: 'Build a five-answer streak.',
+      metric: 'bestStreak',
+      target: 5,
+      reward: 30
+    },
     { id: 'cup-winner', name: 'Cup Winner', description: 'Win the Cup.', metric: 'cupWins', target: 1, reward: 50 },
-    { id: 'trick-star', name: 'Trick Star', description: 'Hit 10 trick-shot targets.', metric: 'trickHits', target: 10, reward: 30 },
-    { id: 'scout-master', name: 'Scout Master', description: 'Hit 10 SCOUT zones.', metric: 'scoutHits', target: 10, reward: 30 },
-    { id: 'coin-collector', name: 'Coin Collector', description: 'Earn 500 coins in total.', metric: 'coinsEarned', target: 500, reward: 50 },
-    { id: 'daily-habit', name: 'Daily Habit', description: 'Play the Daily Challenge on three days in a row.', metric: 'dailyStreak', target: 3, reward: 40 },
-    { id: 'rival-slayer', name: 'Rival Slayer', description: 'Beat three rival keepers.', metric: 'rivalsBeaten', target: 3, reward: 50 },
-    { id: 'duel-champion', name: 'Duel Champion', description: 'Win a Friend Duel.', metric: 'duelWins', target: 1, reward: 30 },
-    { id: 'trick-champion', name: 'Trick Champion', description: 'Hit all five targets in Trick Shots.', metric: 'trickPerfects', target: 1, reward: 40 }
+    {
+      id: 'trick-star',
+      name: 'Trick Star',
+      description: 'Hit 10 trick-shot targets.',
+      metric: 'trickHits',
+      target: 10,
+      reward: 30
+    },
+    {
+      id: 'scout-master',
+      name: 'Scout Master',
+      description: 'Hit 10 SCOUT zones.',
+      metric: 'scoutHits',
+      target: 10,
+      reward: 30
+    },
+    {
+      id: 'coin-collector',
+      name: 'Coin Collector',
+      description: 'Earn 500 coins in total.',
+      metric: 'coinsEarned',
+      target: 500,
+      reward: 50
+    },
+    {
+      id: 'daily-habit',
+      name: 'Daily Habit',
+      description: 'Play the Daily Challenge on three days in a row.',
+      metric: 'dailyStreak',
+      target: 3,
+      reward: 40
+    },
+    {
+      id: 'rival-slayer',
+      name: 'Rival Slayer',
+      description: 'Beat three rival keepers.',
+      metric: 'rivalsBeaten',
+      target: 3,
+      reward: 50
+    },
+    {
+      id: 'duel-champion',
+      name: 'Duel Champion',
+      description: 'Win a Friend Duel.',
+      metric: 'duelWins',
+      target: 1,
+      reward: 30
+    },
+    {
+      id: 'trick-champion',
+      name: 'Trick Champion',
+      description: 'Hit all five targets in Trick Shots.',
+      metric: 'trickPerfects',
+      target: 1,
+      reward: 40
+    }
   ];
 
   const CELEBRATIONS = [
@@ -494,7 +571,13 @@
 
   const RIVALS = [
     { id: 'alisson', name: 'Alisson', nickname: 'Safe Hands', reward: 30, taunt: 'Nothing gets past these gloves.' },
-    { id: 'courtois', name: 'Courtois', nickname: 'The Wall', reward: 40, taunt: 'You will not find a way through The Wall.' },
+    {
+      id: 'courtois',
+      name: 'Courtois',
+      nickname: 'The Wall',
+      reward: 40,
+      taunt: 'You will not find a way through The Wall.'
+    },
     { id: 'martinez', name: 'Martínez', nickname: 'Penalty King', reward: 50, taunt: 'I love a shootout. Do you?' },
     { id: 'kane', name: 'Kane', nickname: 'Captain Cool', reward: 60, taunt: 'Cool head. Safe hands. Good luck.' },
     { id: 'mbappe', name: 'Mbappé', nickname: 'Lightning', reward: 75, taunt: 'Blink and it is already saved.' }

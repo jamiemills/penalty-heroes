@@ -42,7 +42,8 @@ function readJson(req, limit) {
       size += chunk.length;
       if (size > limit) {
         reject(Object.assign(new Error('payload too large'), { statusCode: 413 }));
-        req.destroy();
+        req.removeAllListeners('data');
+        req.resume();
         return;
       }
       chunks.push(chunk);
@@ -148,26 +149,28 @@ function createGameServer(options) {
           return;
         }
         const ip = clientIp(req);
-        readJson(req, 8192).then(function (payload) {
-          const result = validateScore(payload);
-          if (!result.ok) {
-            sendJson(res, 400, { error: result.error });
-            return;
-          }
-          const limiterKey = result.value.clientId ? 'client:' + result.value.clientId : 'ip:' + ip;
-          if (!limiter.allowed(limiterKey)) {
-            sendJson(res, 429, { error: 'too many scores, try again shortly' });
-            return;
-          }
-          const stored = store.insert(result.value, hashIp(ip + ':' + result.value.clientId));
-          const ranked = store.rankFor(stored.entry.id);
-          sendJson(res, stored.duplicate ? 200 : 201, {
-            rank: ranked ? ranked.rank : null,
-            entry: ranked ? ranked.entry : stored.entry
+        readJson(req, 8192)
+          .then(function (payload) {
+            const result = validateScore(payload);
+            if (!result.ok) {
+              sendJson(res, 400, { error: result.error });
+              return;
+            }
+            const limiterKey = result.value.clientId ? 'client:' + result.value.clientId : 'ip:' + ip;
+            if (!limiter.allowed(limiterKey)) {
+              sendJson(res, 429, { error: 'too many scores, try again shortly' });
+              return;
+            }
+            const stored = store.insert(result.value, hashIp(ip + ':' + result.value.clientId));
+            const ranked = store.rankFor(stored.entry.id);
+            sendJson(res, stored.duplicate ? 200 : 201, {
+              rank: ranked ? ranked.rank : null,
+              entry: ranked ? ranked.entry : stored.entry
+            });
+          })
+          .catch(function (error) {
+            sendJson(res, error.statusCode || 400, { error: error.message });
           });
-        }).catch(function (error) {
-          sendJson(res, error.statusCode || 400, { error: error.message });
-        });
         return;
       }
       res.writeHead(405, { Allow: 'GET, POST', 'Content-Type': 'application/json; charset=utf-8' });

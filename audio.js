@@ -322,7 +322,14 @@
     const pattern = patterns[stadiumId] || patterns.wembley;
     const when = ctx.currentTime + 0.08;
     pattern.notes.forEach(function (note, index) {
-      scheduleTone(ambientBus, midiToFrequency(50 + note), when + index * pattern.tempo, pattern.tempo * 0.8, 'triangle', 0.045);
+      scheduleTone(
+        ambientBus,
+        midiToFrequency(50 + note),
+        when + index * pattern.tempo,
+        pattern.tempo * 0.8,
+        'triangle',
+        0.045
+      );
     });
     for (let i = 0; i < pattern.claps; i += 1) {
       scheduleNoise(ambientBus, when + i * pattern.tempo, 0.1, 0.035, 'bandpass', 1600, 0.8, 800);
@@ -379,7 +386,40 @@
     ambientOn = false;
   }
 
-  const MELODY = [0, null, 4, null, 2, null, 4, 5, null, 4, null, 2, 0, null, 2, null, 4, null, 5, null, 7, null, 5, 4, null, 2, null, 4, 2, null, 0, null];
+  const MELODY = [
+    0,
+    null,
+    4,
+    null,
+    2,
+    null,
+    4,
+    5,
+    null,
+    4,
+    null,
+    2,
+    0,
+    null,
+    2,
+    null,
+    4,
+    null,
+    5,
+    null,
+    7,
+    null,
+    5,
+    4,
+    null,
+    2,
+    null,
+    4,
+    2,
+    null,
+    0,
+    null
+  ];
   const BASS = [0, null, 0, null, 5, null, 5, null, 3, null, 3, null, 4, null, 4, null];
   const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
 
@@ -391,7 +431,14 @@
     }
     const melodyIndex = MELODY[step % MELODY.length];
     if (melodyIndex !== null) {
-      scheduleTone(musicBus, midiToFrequency(base + 24 + SCALE[melodyIndex]), when, stepDuration * 1.4, 'sine', intensity > 0 ? 0.05 : 0.032);
+      scheduleTone(
+        musicBus,
+        midiToFrequency(base + 24 + SCALE[melodyIndex]),
+        when,
+        stepDuration * 1.4,
+        'sine',
+        intensity > 0 ? 0.05 : 0.032
+      );
     }
     if (step % 8 === 0) {
       scheduleTone(musicBus, 130, when, 0.16, 'sine', 0.15, 45);

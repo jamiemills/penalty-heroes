@@ -216,8 +216,13 @@ Names are trimmed and normalised to 2-24 characters. Hashtags, apostrophes, spac
 │   ├── leaderboard.js SQLite store and ranking
 │   ├── validate.js    Score and display-name validation
 │   └── static.js      Safe static file serving
+├── e2e/
+├── scripts/
 ├── test/
-│   └── server.test.js
+├── Makefile
+├── lefthook.yml
+├── playwright.config.js
+├── .agents/skills/penalty-heroes-testing/
 └── package.json
 ```
 
@@ -236,6 +241,32 @@ Run the server tests:
 ```sh
 npm test
 ```
+
+## Testing and analysis
+
+The repository has a layered verification harness driven by the `Makefile`:
+
+```sh
+make install        # npm ci + Playwright Chromium
+make test-fast      # oxfmt/lint/static checks + unit and contract tests
+make test-affected  # fast checks + browser tests selected from changed files
+make test-e2e       # full Chromium suite (excluding perf)
+make test-all       # fast checks + full browser suite + perf
+make test-live      # deployed URL smoke test
+```
+
+### Tooling
+
+- **oxfmt** formats JavaScript and JSON (`npm run format`, `npm run format:check`).
+- **oxlint** runs fast correctness linting across the app and tests.
+- **Biome** provides a second high-signal lint pass.
+- **lefthook** installs pre-commit format/lint/static checks and a pre-push affected-test run (`make hooks`).
+- **Playwright** covers smoke, screens, gameplay, modes, profile, responsive/mobile, accessibility, visual, resilience and performance.
+- **Axe** checks serious/critical accessibility violations on the title, Arcade, daily, result, question and aim screens.
+
+The browser server uses a temporary SQLite database on port `4322`; production leaderboard data is never touched. `?debug=1` exposes `window.__penaltyHeroes` only in test sessions.
+
+See `.agents/skills/penalty-heroes-testing/SKILL.md` for the full harness workflow and failure rules.
 
 ## API
 

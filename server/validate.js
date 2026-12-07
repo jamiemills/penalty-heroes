@@ -18,16 +18,7 @@ const ROLES = new Set(['striker', 'goalie', 'alternate', 'both']);
 
 const MODES = new Set(['both', 'math', 'spelling']);
 
-const BLOCKED_WORDS = [
-  'fuck',
-  'shit',
-  'bitch',
-  'cunt',
-  'dick',
-  'piss',
-  'wanker',
-  'bastard'
-];
+const BLOCKED_WORDS = ['fuck', 'shit', 'bitch', 'cunt', 'dick', 'piss', 'wanker', 'bastard'];
 
 function graphemes(value) {
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
@@ -42,7 +33,9 @@ function cleanName(value) {
   if (typeof value !== 'string') {
     return { ok: false, error: 'name required' };
   }
-  let name = value.normalize('NFKC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, ' ');
+  let name = value
+    .normalize('NFKC')
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, ' ');
   name = name.replace(/\s+/g, ' ').trim();
   const length = graphemes(name).length;
   if (length < 2 || length > 24) {

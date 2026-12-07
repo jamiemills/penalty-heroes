@@ -41,11 +41,12 @@
   }
 
   function mathRound(random, difficulty) {
-    const kinds = difficulty < 2
-      ? ['add', 'add', 'take']
-      : difficulty < 4
-        ? ['add', 'take', 'times', 'missing']
-        : ['times', 'missing', 'divide', 'take'];
+    const kinds =
+      difficulty < 2
+        ? ['add', 'add', 'take']
+        : difficulty < 4
+          ? ['add', 'take', 'times', 'missing']
+          : ['times', 'missing', 'divide', 'take'];
     const kind = kinds[Math.floor(random() * kinds.length)];
     let prompt = '';
     let answer = 0;

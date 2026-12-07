@@ -44,16 +44,19 @@ async function post(payload) {
 }
 
 function scorePayload(overrides) {
-  return Object.assign({
-    name: 'Sam Striker',
-    character: 'ronaldo',
-    role: 'striker',
-    mode: 'both',
-    score: 4,
-    spelling: 2,
-    durationMs: 8200,
-    clientId: 'client-abc-123'
-  }, overrides || {});
+  return Object.assign(
+    {
+      name: 'Sam Striker',
+      character: 'ronaldo',
+      role: 'striker',
+      mode: 'both',
+      score: 4,
+      spelling: 2,
+      durationMs: 8200,
+      clientId: 'client-abc-123'
+    },
+    overrides || {}
+  );
 }
 
 test('health responds', async function () {
@@ -69,12 +72,16 @@ test('scores rank by correct answers, then spelling and fastest time', async fun
   const slowBody = await slow.json();
   assert.equal(slowBody.rank, 1);
 
-  const perfect = await post(scorePayload({ name: 'Perfect Pat', character: 'messi', score: 5, spelling: 3, durationMs: 15000 }));
+  const perfect = await post(
+    scorePayload({ name: 'Perfect Pat', character: 'messi', score: 5, spelling: 3, durationMs: 15000 })
+  );
   assert.equal(perfect.status, 201);
   const perfectBody = await perfect.json();
   assert.equal(perfectBody.rank, 1);
 
-  const quick = await post(scorePayload({ name: 'Quick Quinn', character: 'alisson', role: 'goalie', score: 4, spelling: 3, durationMs: 6100 }));
+  const quick = await post(
+    scorePayload({ name: 'Quick Quinn', character: 'alisson', role: 'goalie', score: 4, spelling: 3, durationMs: 6100 })
+  );
   assert.equal(quick.status, 201);
   const quickBody = await quick.json();
   assert.equal(quickBody.rank, 2);
@@ -90,49 +97,63 @@ test('scores rank by correct answers, then spelling and fastest time', async fun
 });
 
 test('more spelling answers wins a tie before speed', async function () {
-  const fasterFewerSpells = await post(scorePayload({ name: 'Fast Maths', character: 'kane', score: 4, spelling: 2, durationMs: 5100 }));
+  const fasterFewerSpells = await post(
+    scorePayload({ name: 'Fast Maths', character: 'kane', score: 4, spelling: 2, durationMs: 5100 })
+  );
   assert.equal(fasterFewerSpells.status, 201);
-  const slowerMoreSpells = await post(scorePayload({ name: 'Spell Star', character: 'bellingham', score: 4, spelling: 3, durationMs: 6900 }));
+  const slowerMoreSpells = await post(
+    scorePayload({ name: 'Spell Star', character: 'bellingham', score: 4, spelling: 3, durationMs: 6900 })
+  );
   assert.equal(slowerMoreSpells.status, 201);
   const board = await fetch(base + '/api/leaderboard?limit=50');
   const body = await board.json();
-  const spellIndex = body.entries.findIndex(entry => entry.name === 'Spell Star');
-  const fastIndex = body.entries.findIndex(entry => entry.name === 'Fast Maths');
+  const spellIndex = body.entries.findIndex((entry) => entry.name === 'Spell Star');
+  const fastIndex = body.entries.findIndex((entry) => entry.name === 'Fast Maths');
   assert.ok(spellIndex < fastIndex);
 });
 
 test('alternate roles and custom players are accepted', async function () {
-  const alternate = await post(scorePayload({ name: 'Two Way', character: 'messi', role: 'alternate', score: 5, spelling: 3, durationMs: 6800 }));
+  const alternate = await post(
+    scorePayload({ name: 'Two Way', character: 'messi', role: 'alternate', score: 5, spelling: 3, durationMs: 6800 })
+  );
   assert.equal(alternate.status, 201);
   const alternateBody = await alternate.json();
   assert.equal(alternateBody.entry.role, 'alternate');
 
-  const legacy = await post(scorePayload({ name: 'Legacy Two Way', character: 'messi', role: 'both', score: 4, spelling: 2, durationMs: 7800 }));
+  const legacy = await post(
+    scorePayload({ name: 'Legacy Two Way', character: 'messi', role: 'both', score: 4, spelling: 2, durationMs: 7800 })
+  );
   assert.equal(legacy.status, 201);
   const legacyBody = await legacy.json();
   assert.equal(legacyBody.entry.role, 'both');
 
-  const custom = await post(scorePayload({ name: 'Homegrown', character: 'custom', role: 'striker', score: 3, spelling: 2, durationMs: 7100 }));
+  const custom = await post(
+    scorePayload({ name: 'Homegrown', character: 'custom', role: 'striker', score: 3, spelling: 2, durationMs: 7100 })
+  );
   assert.equal(custom.status, 201);
   const customBody = await custom.json();
   assert.equal(customBody.entry.character, 'custom');
 });
 
 test('maths-only and spelling-only modes are accepted', async function () {
-  const math = await post(scorePayload({ name: 'Maths Max', character: 'haaland', score: 5, spelling: 0, mode: 'math', durationMs: 5200 }));
+  const math = await post(
+    scorePayload({ name: 'Maths Max', character: 'haaland', score: 5, spelling: 0, mode: 'math', durationMs: 5200 })
+  );
   assert.equal(math.status, 201);
   const mathBody = await math.json();
   assert.equal(mathBody.entry.mode, 'math');
 
-  const spelling = await post(scorePayload({ name: 'Spell Sal', character: 'salah', score: 5, spelling: 5, mode: 'spelling', durationMs: 6100 }));
+  const spelling = await post(
+    scorePayload({ name: 'Spell Sal', character: 'salah', score: 5, spelling: 5, mode: 'spelling', durationMs: 6100 })
+  );
   assert.equal(spelling.status, 201);
   const spellingBody = await spelling.json();
   assert.equal(spellingBody.entry.mode, 'spelling');
 
   const board = await fetch(base + '/api/leaderboard?limit=50');
   const body = await board.json();
-  const mathEntry = body.entries.find(entry => entry.name === 'Maths Max');
-  const spellingEntry = body.entries.find(entry => entry.name === 'Spell Sal');
+  const mathEntry = body.entries.find((entry) => entry.name === 'Maths Max');
+  const spellingEntry = body.entries.find((entry) => entry.name === 'Spell Sal');
   assert.equal(mathEntry.mode, 'math');
   assert.equal(spellingEntry.mode, 'spelling');
 });
@@ -160,7 +181,9 @@ test('weekly board returns recent scores', async function () {
 });
 
 test('friendly names and hashtags are accepted', async function () {
-  const response = await post(scorePayload({ name: '#1 Goalie', character: 'martinez', role: 'goalie', score: 3, spelling: 2 }));
+  const response = await post(
+    scorePayload({ name: '#1 Goalie', character: 'martinez', role: 'goalie', score: 3, spelling: 2 })
+  );
   assert.equal(response.status, 201);
   const body = await response.json();
   assert.equal(body.entry.name, '#1 Goalie');
